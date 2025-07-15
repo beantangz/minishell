@@ -6,13 +6,13 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 17:54:57 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/15 23:09:41 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "exec.h"
 
-char	**token_list_to_argv(t_token *tokens)
+char	**token_list_to_argv(t_token *tokens, t_garbage *poubelle)
 {
 	int		count = 0;
 	t_token	*tmp = tokens;
@@ -25,42 +25,30 @@ char	**token_list_to_argv(t_token *tokens)
 			count++;
 		tmp = tmp->next;
 	}
-	argv = malloc(sizeof(char *) * (count + 1));
+	argv = gc_malloc(sizeof(char *) * (count + 1), &poubelle);
 	if (!argv)
 		return (NULL);
 	tmp = tokens;
 	while (tmp)
 	{
 		if (tmp->type == WORD)
-			argv[i++] = strdup(tmp->value);
+			argv[i++] = strdup(tmp->value, &poubelle);
 		tmp = tmp->next;
 	}
 	argv[i] = NULL;
 	return (argv);
 }
 
-void	execute_simple_command(t_token *tokens, char **envp)
+t_command	*token_to_cmd(t_token *token, t_garbage *poubelle)
 {
-	char	**argv;
-	pid_t	pid;
-	int	status;
+	t_command *cmd;
 
-	argv = token_list_to_argv(tokens);
-	pid = fork();
-	if (pid < 0)
-		perror("fork");
-	else if (pid == 0)
-	{
-		if (execvp(argv[0], argv) == -1)
-		{
-			perror("execvp");
-			exit(EXIT_FAILURE);
-		}
-	}
-	else
-		waitpid(pid, &status, 0);
-	for (int i = 0; argv[i]; i++)
-		free(argv[i]);
-	free(argv);
+	cmd = gc_malloc(sizeof(t_command), &poubelle);
+	cmd -> argv = token_list_to_argv(token);
+	cmd -> fd_in = 0;
+	cmd -> fd_out = 1;
+	cmd -> pipe_fd[1] = -1;
+	cmd -> pipe_fd[2] = -1;
+	
 }
 
