@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 18:43:44 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 19:30:16 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/15 23:15:42 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,5 +20,5 @@ typedef struct s_garbage
 	void				*adr;
 	struct s_garbage	*next;
 }t_garbage;
-+
+
 #endif

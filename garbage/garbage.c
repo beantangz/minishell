@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 18:43:10 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 19:31:04 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/15 23:26:34 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,3 +52,4 @@ void	cleanup(t_garbage *poubelle)
 		poubelle = tmp;
 	}
 }
+
