@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 12:25:53 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/15 17:54:57 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	**token_list_to_argv(t_token *tokens)
 
 	while (tmp)
 	{
-		if (tmp->type == T_WORD)
+		if (tmp->type == WORD)
 			count++;
 		tmp = tmp->next;
 	}
@@ -31,7 +31,7 @@ char	**token_list_to_argv(t_token *tokens)
 	tmp = tokens;
 	while (tmp)
 	{
-		if (tmp->type == T_WORD)
+		if (tmp->type == WORD)
 			argv[i++] = strdup(tmp->value);
 		tmp = tmp->next;
 	}
