@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 16:18:11 by mleineku          #+#    #+#             */
-/*   Updated: 2025/04/30 17:21:46 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/15 22:27:17 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ long	len_int(long n)
 	return (count);
 }
 
-char	*ft_itoa(int n)
+char	*ft_itoa(int n, t_garbage *poubelle)
 {
 	char	*result;
 	long	len_n;
@@ -39,7 +39,7 @@ char	*ft_itoa(int n)
 
 	m = n;
 	len_n = len_int(m);
-	result = malloc(sizeof(char) * len_n + 1);
+	result = gc_malloc(sizeof(char) * len_n + 1, &poubelle);
 	if (!result)
 		return (NULL);
 	result[len_n] = '\0';

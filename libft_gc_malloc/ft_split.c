@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 21:11:08 by mleineku          #+#    #+#             */
-/*   Updated: 2025/04/30 17:39:31 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/15 22:28:24 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,14 @@ static void	free_all(char **tab, int i)
 	free(tab);
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split(char const *s, char c, t_garbage *poubelle)
 {
 	char	**result;
 	int		i;
 
 	if (!s)
 		return (NULL);
-	result = malloc((count_words(s, c) + 1) * sizeof(char *));
+	result = gc_malloc((count_words(s, c) + 1) * sizeof(char *), &poubelle);
 	if (!result)
 		return (NULL);
 	i = 0;
@@ -65,7 +65,7 @@ char	**ft_split(char const *s, char c)
 			s++;
 		if (*s)
 		{
-			result[i] = malloc(len_word(s, c) * sizeof(char) + 1);
+			result[i] = gc_malloc(len_word(s, c) * sizeof(char) + 1, &poubelle);
 			if (!result[i])
 				return (free_all(result, i), NULL);
 			ft_strlcpy(result[i], s, len_word(s, c) + 1);

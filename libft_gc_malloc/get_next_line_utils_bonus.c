@@ -6,13 +6,13 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 15:59:30 by mleineku          #+#    #+#             */
-/*   Updated: 2025/06/11 17:46:38 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/15 22:31:31 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*clean(char **stash)
+char	*clean(char **stash, t_garbage *poubelle)
 {
 	char	*line;
 	size_t	i;
@@ -25,7 +25,7 @@ char	*clean(char **stash)
 		i++;
 	if ((*stash)[i] == '\n')
 		i++;
-	line = malloc(i + 1);
+	line = gc_malloc(i + 1, &poubelle);
 	if (!line)
 		return (NULL);
 	while (j < i)

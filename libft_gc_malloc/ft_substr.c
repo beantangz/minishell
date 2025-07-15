@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 20:04:03 by mleineku          #+#    #+#             */
-/*   Updated: 2025/04/30 17:36:25 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/15 22:30:48 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,11 @@ size_t	min(size_t a, size_t b)
 	return (a);
 }
 
-char	*caca(void)
+char	*caca(t_garbage *poubelle)
 {
 	char	*d;
 
-	d = malloc(1);
+	d = gc_malloc(1, &poubelle);
 	if (!d)
 		return (NULL);
 	d[0] = '\0';
