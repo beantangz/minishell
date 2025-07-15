@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:18:14 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/15 12:42:21 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/15 13:09:08 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,28 +58,46 @@ const char	*token_type_to_str(t_token_type type)
 	}
 }
 
-char	**split_words(const char *line, int *count)
+char **split_words(const char *line, int *count)
 {
-	char		**words;
-	int			i;
-	const char	*start = line;
-	int			len;
+    char **words = malloc(sizeof(char *) * 100);
+    int i = 0;
+    int len;
+    const char *start;
 
-	words = malloc(sizeof(char *) * 100);
-	i = 0;
-	while (*line)
-	{
-		while (isspace(*line))
-			line++;
-		if (*line == '\0')
-			break ;
-		while (*line && !isspace(*line))
-			line++;
-		len = line - start;
-		words[i] = strndup(start, len);
-		i++;
-	}
-	words[i] = NULL;
-	*count = i;
-	return (words);
+    while (*line)
+    {
+        while (isspace(*line))
+            line++;
+        if (*line == '\0')
+            break;
+
+        
+        if (*line == '|' || *line == '<' || *line == '>')
+        {
+            if ((*line == '<' || *line == '>') && *(line + 1) == *line) // << ou >>
+            {
+                words[i++] = strndup(line, 2);
+                line += 2;
+            }
+            else
+            {
+                words[i++] = strndup(line, 1);
+                line++;
+            }
+        }
+        else
+        {
+            
+            start = line;
+            while (*line && !isspace(*line) && *line != '|' && *line != '<' && *line != '>')
+                line++;
+            len = line - start;
+            words[i++] = strndup(start, len);
+        }
+    }
+    words[i] = NULL;
+    *count = i;
+    return words;
 }
+
