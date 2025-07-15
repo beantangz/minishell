@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:18:14 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/15 13:09:08 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/15 14:07:14 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,47 +57,72 @@ const char	*token_type_to_str(t_token_type type)
 		return ("UNKNOWN");
 	}
 }
-
-char **split_words(const char *line, int *count)
+t_token	*create_token_list(char **tokens, int count)
 {
-    char **words = malloc(sizeof(char *) * 100);
-    int i = 0;
-    int len;
-    const char *start;
+	t_token			*head;
+	t_token			*curr;
+	t_token			*new_token;
+	t_token_type	type;
 
-    while (*line)
-    {
-        while (isspace(*line))
-            line++;
-        if (*line == '\0')
-            break;
-
-        
-        if (*line == '|' || *line == '<' || *line == '>')
-        {
-            if ((*line == '<' || *line == '>') && *(line + 1) == *line) // << ou >>
-            {
-                words[i++] = strndup(line, 2);
-                line += 2;
-            }
-            else
-            {
-                words[i++] = strndup(line, 1);
-                line++;
-            }
-        }
-        else
-        {
-            
-            start = line;
-            while (*line && !isspace(*line) && *line != '|' && *line != '<' && *line != '>')
-                line++;
-            len = line - start;
-            words[i++] = strndup(start, len);
-        }
-    }
-    words[i] = NULL;
-    *count = i;
-    return words;
+	head = NULL;
+	curr = NULL;
+	for (int i = 0; i < count; i++)
+	{
+		new_token = malloc(sizeof(t_token));
+		if (!new_token)
+			return (NULL);
+		new_token->value = strdup(tokens[i]);
+		new_token->type = get_token_type(tokens[i]);
+		new_token->next = NULL;
+		if (!head)
+			head = new_token;
+		else
+			curr->next = new_token;
+		curr = new_token;
+	}
+	return (head);
 }
 
+char	**split_words(const char *line, int *count)
+{
+	char		**words;
+	int			i;
+	int			len;
+	const char	*start;
+
+	words = malloc(sizeof(char *) * 100);
+	i = 0;
+	while (*line)
+	{
+		while (isspace(*line))
+			line++;
+		if (*line == '\0')
+			break ;
+		if (*line == '|' || *line == '<' || *line == '>')
+		{
+			if ((*line == '<' || *line == '>') && *(line + 1) == *line)
+		
+			{
+				words[i++] = strndup(line, 2);
+				line += 2;
+			}
+			else
+			{
+				words[i++] = strndup(line, 1);
+				line++;
+			}
+		}
+		else
+		{
+			start = line;
+			while (*line && !isspace(*line) && *line != '|' && *line != '<'
+				&& *line != '>')
+				line++;
+			len = line - start;
+			words[i++] = strndup(start, len);
+		}
+	}
+	words[i] = NULL;
+	*count = i;
+	return (words);
+}
