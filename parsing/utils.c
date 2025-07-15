@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:18:14 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/15 14:07:14 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/15 19:26:45 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +59,9 @@ const char	*token_type_to_str(t_token_type type)
 }
 t_token	*create_token_list(char **tokens, int count)
 {
-	t_token			*head;
-	t_token			*curr;
-	t_token			*new_token;
-	t_token_type	type;
+	t_token	*head;
+	t_token	*curr;
+	t_token	*new_token;
 
 	head = NULL;
 	curr = NULL;
@@ -101,7 +100,6 @@ char	**split_words(const char *line, int *count)
 		if (*line == '|' || *line == '<' || *line == '>')
 		{
 			if ((*line == '<' || *line == '>') && *(line + 1) == *line)
-		
 			{
 				words[i++] = strndup(line, 2);
 				line += 2;
