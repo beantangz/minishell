@@ -6,13 +6,14 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:26:31 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/16 01:46:49 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/16 13:17:36 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LEXER_H
 # define LEXER_H
 
+#include "../parser/parser.h"
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <stdio.h>

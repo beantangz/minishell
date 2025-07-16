@@ -6,27 +6,46 @@
 #    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/15 19:59:51 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/07/16 13:18:37 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-CC = cc
-CFLAGS = -Wall -Wextra -Werror
-LIBS = -lreadline
+# Compiler & options
+CC      := cc
+CFLAGS  := -Wall -Wextra -Werror
+LIBS    := -lreadline
 
-SRC = main.c utils.c lexer.c
-OBJ = $(SRC:.c=.o)
-HEADER = lexer.h
+# Projet
+NAME    := minishell_lexer
 
-NAME = minishell_lexer
+# Répertoires
+SRC_DIR := .
+LEXER_DIR := lexer
+PARSER_DIR := parser
 
+# Fichiers sources
+SRC := \
+	$(SRC_DIR)/main.c \
+	$(LEXER_DIR)/lexer.c \
+	$(LEXER_DIR)/lexer_utils.c \
+	$(PARSER_DIR)/parser.c \
+	$(PARSER_DIR)/parsing_utils.c \
+	$(PARSER_DIR)/syntax.c
+
+# Objets
+OBJ := $(SRC:.c=.o)
+
+# Headers (ajoute en fonction de ton projet réel)
+HEADERS := $(LEXER_DIR)/lexer.h $(PARSER_DIR)/parser.h
+
+# Règles de base
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
-%.o: %.c $(HEADER)
-	$(CC) $(CFLAGS) -c $<
+%.o: %.c $(HEADERS)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
