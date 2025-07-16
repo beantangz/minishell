@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:10:18 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 22:57:02 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/16 17:17:04 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,16 @@ typedef struct s_command
 	int		pipe_fd[2];
 	int		has_pipe;
 	pid_t	pid;
+	char	*hd_limiter;
+	int		pipe_hd[2];
 }	t_command;
 
-char	**token_list_to_argv(t_token *tokens, t_garbage *poubelle)
+char	**token_list_to_argv(t_token *start, t_token *end, t_garbage **poubelle);
+t_command	*init_cmd_seg(t_token *s, t_token *f, int pipe, t_garbage **p);
+int	count_commands(t_token *tokens);
+void	setup_pipe_fds(t_command **cmds, int i);
+void	heredoc_info(t_token *s, t_token *e, t_command *cmd, t_garbage **p);
+t_command **token_to_command(t_token *token, t_garbage **poubelle);
+
 
 #endif
