@@ -6,7 +6,7 @@
 #    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/15 14:20:20 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/07/15 19:59:51 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 LIBS = -lreadline
 
-SRC = main.c utils.c
+SRC = main.c utils.c lexer.c
 OBJ = $(SRC:.c=.o)
 HEADER = lexer.h
 

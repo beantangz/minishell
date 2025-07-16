@@ -1,26 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/15 12:18:14 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/15 19:26:45 by hsebiane         ###   ########.fr       */
+/*   Created: 2025/07/15 19:58:16 by hsebiane          #+#    #+#             */
+/*   Updated: 2025/07/15 19:58:45 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
-
-int	ft_strcmp(const char *s1, const char *s2)
-{
-	while (*s1 && *s2 && (*s1 == *s2))
-	{
-		s1++;
-		s2++;
-	}
-	return ((unsigned char)*s1 - (unsigned char)*s2);
-}
 
 t_token_type	get_token_type(const char *str)
 {
@@ -80,47 +70,4 @@ t_token	*create_token_list(char **tokens, int count)
 		curr = new_token;
 	}
 	return (head);
-}
-
-char	**split_words(const char *line, int *count)
-{
-	char		**words;
-	int			i;
-	int			len;
-	const char	*start;
-
-	words = malloc(sizeof(char *) * 100);
-	i = 0;
-	while (*line)
-	{
-		while (isspace(*line))
-			line++;
-		if (*line == '\0')
-			break ;
-		if (*line == '|' || *line == '<' || *line == '>')
-		{
-			if ((*line == '<' || *line == '>') && *(line + 1) == *line)
-			{
-				words[i++] = strndup(line, 2);
-				line += 2;
-			}
-			else
-			{
-				words[i++] = strndup(line, 1);
-				line++;
-			}
-		}
-		else
-		{
-			start = line;
-			while (*line && !isspace(*line) && *line != '|' && *line != '<'
-				&& *line != '>')
-				line++;
-			len = line - start;
-			words[i++] = strndup(start, len);
-		}
-	}
-	words[i] = NULL;
-	*count = i;
-	return (words);
 }
