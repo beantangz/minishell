@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   lexer_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:18:14 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/16 10:53:57 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/16 13:38:13 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,24 @@ static int	is_space(char c)
 
 static char	*extract_quoted(const char **line)
 {
-	char		quote;
-	const char	*start;
-	char		*result;
+    char		quote;
+    const char	*start;
+    char		*result;
 
-	quote = **line;
-	(*line)++; // Skip opening quote
-	start = *line;
-	while (**line && **line != quote)
-		(*line)++;
-	result = strndup(start, *line - start);
-	if (**line == quote)
-		(*line)++; // Skip closing quote
-	return (result);
+    quote = **line;
+    (*line)++; // Skip opening quote
+    start = *line;
+    while (**line && **line != quote)
+        (*line)++;
+    if (**line != quote)
+    {
+        // Quote non fermante
+        fprintf(stderr, "Erreur: quote non fermée\n");
+        return (NULL);
+    }
+    result = strndup(start, *line - start);
+    (*line)++; // Skip closing quote
+    return (result);
 }
 
 static char	*extract_word(const char **line)
@@ -108,19 +113,21 @@ char	**split_words(const char *line, int *count)
 			words[i++] = word;
 			continue ;
 		}
-
-		word = extract_word(&line);
-		if (word)
-		{
-			char **tmp = realloc(words, sizeof(char *) * (i + 2));
-			if (!tmp)
-			{
-				free_words(words, i);
-				return (NULL);
-			}
-			words = tmp;
-			words[i++] = word;
-		}
+        word = extract_word(&line);
+        if (!word)
+        {
+            free_words(words, i);
+            return (NULL);
+        }
+        char **tmp = realloc(words, sizeof(char *) * (i + 2));
+        if (!tmp)
+        {
+            free(word);
+            free_words(words, i);
+            return (NULL);
+        }
+        words = tmp;
+        words[i++] = word;
 	}
 	if (words)
 		words[i] = NULL;

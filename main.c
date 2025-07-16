@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/16 13:18:01 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/16 13:41:49 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,11 @@ int	main(void)
 			continue ;
 		}
 		tokens = split_words(input, &count);
+		if (!tokens)
+		{
+			free(input);
+			continue;
+		}
 		token_list = create_token_list(tokens, count);
 		print_tokens(token_list);
 		free_token_list(token_list);

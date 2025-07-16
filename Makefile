@@ -6,7 +6,7 @@
 #    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/16 13:18:37 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/07/16 13:35:39 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,7 +28,6 @@ SRC := \
 	$(SRC_DIR)/main.c \
 	$(LEXER_DIR)/lexer.c \
 	$(LEXER_DIR)/lexer_utils.c \
-	$(PARSER_DIR)/parser.c \
 	$(PARSER_DIR)/parsing_utils.c \
 	$(PARSER_DIR)/syntax.c
 
