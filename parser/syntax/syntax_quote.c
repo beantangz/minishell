@@ -1,14 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_utils.c                                    :+:      :+:    :+:   */
+/*   syntax_quote.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/16 11:29:20 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/16 12:29:37 by hsebiane         ###   ########.fr       */
+/*   Created: 2025/07/17 11:58:26 by hsebiane          #+#    #+#             */
+/*   Updated: 2025/07/17 13:33:57 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "syntax.h"
 
+int	check_unclosed_quotes(const char *line)
+{
+	char	quote;
+
+	while (*line)
+	{
+		if (*line == '\'' || *line == '"')
+		{
+			quote = *line++;
+			while (*line && *line != quote)
+				line++;
+			if (!*line) // fin de ligne atteinte sans quote fermante
+				return (1);
+			line++; // saute la quote fermante
+		}
+		else
+			line++;
+	}
+	return (0);
+}
