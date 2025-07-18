@@ -6,11 +6,12 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:18:14 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/17 13:05:07 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/18 13:41:47 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
+#include "syntax.h"
 
 int	ft_strcmp(const char *s1, const char *s2)
 {

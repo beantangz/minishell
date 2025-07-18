@@ -6,10 +6,11 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:56:41 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/17 20:40:22 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/18 13:41:24 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "lexer.h"
 #include "syntax.h"
 
 int	check_pipe_syntax(char *str, int *pos)

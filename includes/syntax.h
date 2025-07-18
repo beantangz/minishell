@@ -6,15 +6,14 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 18:36:55 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/17 13:25:16 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/18 13:31:45 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SYNTAX_H
 # define SYNTAX_H
 
-# include "../core/parser.h"
-# include "../lexer/lexer.h"
+# include "../includes/lexer.h"
 # include "syntax.h"
 # include <stdio.h>
 

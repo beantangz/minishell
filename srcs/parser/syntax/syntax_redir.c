@@ -1,15 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   syntax_error.c                                     :+:      :+:    :+:   */
+/*   syntax_redir.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 18:39:17 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/17 11:31:22 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/18 13:41:07 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "lexer.h"
 #include "syntax.h"
 
 // Vérifie qu'il y a une cible après une redirection

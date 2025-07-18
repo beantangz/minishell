@@ -6,10 +6,11 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:57:50 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/17 20:39:33 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/18 13:41:29 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "lexer.h"
 #include "syntax.h"
 
 void	error_msg(char *str, int pos, char c)

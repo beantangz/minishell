@@ -1,25 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parser.h                                           :+:      :+:    :+:   */
+/*   history.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/16 11:30:30 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/16 19:51:08 by hsebiane         ###   ########.fr       */
+/*   Created: 2025/07/18 13:46:46 by hsebiane          #+#    #+#             */
+/*   Updated: 2025/07/18 13:46:53 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PARSER_H
-# define PARSER_H
+#ifndef HISTORY_H
+# define HISTORY_H
 
-# include "../lexer/lexer.h"
-# include <stdio.h>
-# include <unistd.h>
-
-int		check_syntax_errors(char *input);
-void	print_tokens(t_token *token_list);
-void	free_token_list(t_token *token_list);
-void	free_tokens_array(char **tokens, int count);
+void	init_history(void);
+void	save_history(void);
+void	handle_input_history(char *line);
 
 #endif

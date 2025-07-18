@@ -6,10 +6,11 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 19:24:01 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/17 20:31:06 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/18 13:41:12 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "lexer.h"
 #include "syntax.h"
 
 int skip_quoted(const char *str, int i)

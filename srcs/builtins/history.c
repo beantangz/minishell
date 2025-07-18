@@ -1,34 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   syntax_quote.c                                     :+:      :+:    :+:   */
+/*   history.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/17 11:58:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/17 13:33:57 by hsebiane         ###   ########.fr       */
+/*   Created: 2025/07/18 13:45:54 by hsebiane          #+#    #+#             */
+/*   Updated: 2025/07/18 14:15:01 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "syntax.h"
+#include <readline/readline.h>
+#include <readline/history.h>
+#include <stdlib.h>
+#include <stdio.h>
 
-int	check_unclosed_quotes(const char *line)
+#define HISTORY_FILE ".minishell_history"
+
+void	save_history(void)
 {
-	char	quote;
+	if (write_history(HISTORY_FILE) != 0)
+		fprintf(stderr, "Erreur lors de la sauvegarde de l'historique.\n");
+}
 
-	while (*line)
-	{
-		if (*line == '\'' || *line == '"')
-		{
-			quote = *line++;
-			while (*line && *line != quote)
-				line++;
-			if (!*line) // fin de ligne atteinte sans quote fermante
-				return (1);
-			line++; // saute la quote fermante
-		}
-		else
-			line++;
-	}
-	return (0);
+void	handle_input_history(char *line)
+{
+	if (line && *line)
+		add_history(line);
 }

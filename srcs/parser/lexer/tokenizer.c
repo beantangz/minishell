@@ -1,19 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/16 13:41:49 by hsebiane         ###   ########.fr       */
+/*   Created: 2025/07/16 19:06:27 by hsebiane          #+#    #+#             */
+/*   Updated: 2025/07/18 13:41:33 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lexer/lexer.h"
-#include "parser/parser.h"
+#include "lexer.h"
+#include "syntax.h"
 
-static int	check_syntax_errors(char *input)
+
+int	check_syntax_errors(char *input)
 {
 	int	pos;
 
@@ -29,7 +30,8 @@ static int	check_syntax_errors(char *input)
 	}
 	return (0);
 }
-static void	print_tokens(t_token *token_list)
+
+void	print_tokens(t_token *token_list)
 {
 	t_token	*tmp;
 
@@ -41,7 +43,8 @@ static void	print_tokens(t_token *token_list)
 		tmp = tmp->next;
 	}
 }
-static void	free_token_list(t_token *token_list)
+
+void	free_token_list(t_token *token_list)
 {
 	t_token	*tmp;
 
@@ -54,40 +57,15 @@ static void	free_token_list(t_token *token_list)
 	}
 }
 
-static void	free_tokens_array(char **tokens, int count)
+void	free_tokens_array(char **tokens, int count)
 {
-	for (int i = 0; i < count; i++)
-		free(tokens[i]);
-	free(tokens);
-}
-int	main(void)
-{
-	char	*input;
-	char	**tokens;
-	int		count;
-	t_token	*token_list;
+	int	i;
 
-	while (1)
+	i = 0;
+	while (i < count)
 	{
-		input = readline("Minishell > ");
-		if (!input)
-			return (0);
-		if (check_syntax_errors(input))
-		{
-			free(input);
-			continue ;
-		}
-		tokens = split_words(input, &count);
-		if (!tokens)
-		{
-			free(input);
-			continue;
-		}
-		token_list = create_token_list(tokens, count);
-		print_tokens(token_list);
-		free_token_list(token_list);
-		free_tokens_array(tokens, count);
-		free(input);
+		free(tokens[i]);
+		i++;
 	}
-	return (0);
+	free(tokens);
 }

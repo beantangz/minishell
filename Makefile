@@ -6,36 +6,39 @@
 #    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/16 13:35:39 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/07/18 14:11:36 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 # Compiler & options
 CC      := cc
-CFLAGS  := -Wall -Wextra -Werror
+CFLAGS  := -Wall -Wextra -Werror -Iincludes
 LIBS    := -lreadline
 
 # Projet
 NAME    := minishell_lexer
 
 # Répertoires
-SRC_DIR := .
-LEXER_DIR := lexer
-PARSER_DIR := parser
+SRC_DIR     := srcs
+LEXER_DIR   := $(SRC_DIR)/parser/lexer
+SYNTAX_DIR  := $(SRC_DIR)/parser/syntax
+BUILTINS_DIR := $(SRC_DIR)/builtins
 
 # Fichiers sources
 SRC := \
-	$(SRC_DIR)/main.c \
-	$(LEXER_DIR)/lexer.c \
-	$(LEXER_DIR)/lexer_utils.c \
-	$(PARSER_DIR)/parsing_utils.c \
-	$(PARSER_DIR)/syntax.c
+    $(SRC_DIR)/main.c \
+    $(LEXER_DIR)/lexer.c \
+    $(LEXER_DIR)/lexer_utils.c \
+    $(LEXER_DIR)/tokenizer.c \
+    $(SYNTAX_DIR)/syntax_error.c \
+    $(SYNTAX_DIR)/syntax_utils.c \
+    $(SYNTAX_DIR)/syntax_redir.c \
+    $(SYNTAX_DIR)/syntax_pipe.c \
+    $(SYNTAX_DIR)/syntax_quote.c \
+    $(BUILTINS_DIR)/history.c
 
-# Objets
+# Fichiers objets
 OBJ := $(SRC:.c=.o)
-
-# Headers (ajoute en fonction de ton projet réel)
-HEADERS := $(LEXER_DIR)/lexer.h $(PARSER_DIR)/parser.h
 
 # Règles de base
 all: $(NAME)
@@ -43,7 +46,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
-%.o: %.c $(HEADERS)
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

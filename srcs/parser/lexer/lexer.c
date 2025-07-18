@@ -6,11 +6,12 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:58:16 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/16 19:36:57 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/18 13:41:41 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
+#include "syntax.h"
 
 t_token_type	get_token_type(const char *str)
 {
