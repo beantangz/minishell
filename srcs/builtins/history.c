@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   history.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 13:45:54 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/19 15:32:37 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/19 18:02:57 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include <readline/history.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include "builtins.h"
 
 #define HISTORY_FILE ".minishell_history"
 

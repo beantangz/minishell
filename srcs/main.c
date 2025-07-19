@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/19 17:52:20 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/19 18:07:03 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "banner.h"
 #include "cmd.h"
 #include <readline/readline.h>
-#include <history.h>
+#include "builtins.h"
 
 void minishell_loop(void)
 {
@@ -27,6 +27,8 @@ void minishell_loop(void)
     t_command **commands;
     t_garbage *poubelle;
     int i = 0;
+
+    setup_interactive_signals();
 
     while (1)
     {

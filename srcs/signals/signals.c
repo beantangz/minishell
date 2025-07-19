@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 17:42:40 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/19 17:42:43 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/19 18:12:03 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,5 @@ void	handle_sigquit(int signum)
 void	setup_interactive_signals(void)
 {
 	signal(SIGINT, handle_sigint);
-	signal(SIGQUIT, handle_sigquit);
+	signal(SIGQUIT, SIG_IGN);
 }
