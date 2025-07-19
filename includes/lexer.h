@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:26:31 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 13:29:31 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/19 16:15:47 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 typedef enum e_token_type
 {
 	WORD,
-	PIPE,
+	TK_PIPE,
 	REDIR_IN,
 	REDIR_OUT,
 	REDIR_APPEND,

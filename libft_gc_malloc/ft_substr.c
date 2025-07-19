@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 20:04:03 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 22:30:48 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/19 15:45:05 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ char	*caca(t_garbage *poubelle)
 	return (d);
 }
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char const *s, unsigned int start, size_t len, t_garbage *p)
 {
 	size_t	len_s;
 	char	*d;
@@ -42,7 +42,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	i = 0;
 	len_s = ft_strlen((char *)s);
 	if (start >= (size_t)len_s)
-		return (caca());
+		return (caca(p));
 	taille_copie = min((len), len_s - (size_t)start);
 	d = malloc((size_t)taille_copie + 1);
 	if (!d)

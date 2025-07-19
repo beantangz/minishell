@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 15:58:54 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 22:31:11 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/19 15:53:27 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ char	*readfile(int fd, char **stash, t_garbage *poubelle)
 			free(buffer);
 			return (NULL);
 		}
-		ft_switchup(stash, &buffer);
+		ft_switchup(stash, &buffer, poubelle);
 	}
 	return (*stash);
 }
@@ -61,7 +61,7 @@ void	clean_fd(char **stash)
 	}
 }
 
-char	*get_next_line(int fd)
+char	*get_next_line(int fd, t_garbage *p)
 {
 	static char	*stash[OPEN_MAX];
 	char		*line;
@@ -69,14 +69,14 @@ char	*get_next_line(int fd)
 	if (tchek(fd, &stash[fd]) == 0)
 		return (NULL);
 	if (!stash[fd])
-		stash[fd] = ft_strdup("");
-	if (!readfile(fd, &stash[fd]) || !*stash[fd] || !stash[fd])
+		stash[fd] = ft_strdup("", p);
+	if (!readfile(fd, &stash[fd], p) || !*stash[fd] || !stash[fd])
 	{
 		free(stash[fd]);
 		stash[fd] = NULL;
 		return (NULL);
 	}
-	line = clean(&stash[fd]);
+	line = clean(&stash[fd], p);
 	if (!line)
 	{
 		free(stash[fd]);

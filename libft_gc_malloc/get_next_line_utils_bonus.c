@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 15:59:30 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 22:31:31 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/19 15:50:03 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,19 +34,19 @@ char	*clean(char **stash, t_garbage *poubelle)
 		j++;
 	}
 	line[j] = '\0';
-	rest = ft_strdup(*stash + i);
+	rest = ft_strdup(*stash + i, poubelle);
 	free(*stash);
 	*stash = rest;
 	return (line);
 }
 
-void	ft_switchup(char **stash, char **buffer)
+void	ft_switchup(char **stash, char **buffer, t_garbage *poubelle)
 {
 	char	*tmp;
 
-	tmp = ft_strdup(*stash);
+	tmp = ft_strdup(*stash, poubelle);
 	free(*stash);
-	*stash = ft_strjoin(tmp, *buffer);
+	*stash = ft_strjoin(tmp, *buffer, poubelle);
 	free(tmp);
 	free(*buffer);
 }

@@ -6,7 +6,7 @@
 #    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/28 16:48:30 by mleineku          #+#    #+#              #
-#    Updated: 2025/06/09 18:23:50 by mleineku         ###   ########.fr        #
+#    Updated: 2025/07/19 15:40:53 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -56,7 +56,7 @@ SRCS =ft_atoi.c \
 OBJ = $(SRCS:.c=.o)
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -fPIC
+CFLAGS = -Wall -Wextra -Werror -fPIC -Iincludes -I../includes
 AR = ar rcs
 RM = rm -f
 

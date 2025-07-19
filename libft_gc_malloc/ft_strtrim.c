@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 15:46:49 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 22:30:27 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/19 15:43:53 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ char	*ft_strtrim(char const *s1, char const *set, t_garbage *poubelle)
 	count_first_set = first_count(s1, set);
 	count_last_set = last_count(s1, set);
 	if (count_first_set + count_last_set >= ft_strlen((char *)s1))
-		return (ft_strdup(""));
+		return (ft_strdup("", poubelle));
 	size_trimmed = ft_strlen((char *)s1) - count_first_set - count_last_set;
 	trimmed = gc_malloc(size_trimmed + 1, &poubelle);
 	if (!trimmed)

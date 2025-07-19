@@ -1,13 +1,12 @@
-<<<<<<< HEAD
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
+#    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/18 14:11:36 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/07/19 15:32:54 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,6 +23,8 @@ SRC_DIR     := srcs
 LEXER_DIR   := $(SRC_DIR)/parser/lexer
 SYNTAX_DIR  := $(SRC_DIR)/parser/syntax
 BUILTINS_DIR := $(SRC_DIR)/builtins
+LIBFT_DIR := libft_gc_malloc
+LIBFT := $(LIBFT_DIR)/libft.a
 
 # Fichiers sources
 SRC := \
@@ -36,7 +37,9 @@ SRC := \
     $(SYNTAX_DIR)/syntax_redir.c \
     $(SYNTAX_DIR)/syntax_pipe.c \
     $(SYNTAX_DIR)/syntax_quote.c \
-    $(BUILTINS_DIR)/history.c
+    $(BUILTINS_DIR)/history.c \
+    garbage/garbage.c\
+    parsing_ml/create_cmd.c \
 
 # Fichiers objets
 OBJ := $(SRC:.c=.o)
@@ -44,60 +47,20 @@ OBJ := $(SRC:.c=.o)
 # Règles de base
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
+$(NAME): $(LIBFT) $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $^ $(LIBS) $(LIBFT)
+
+$(LIBFT):
+	make -C $(LIBFT_DIR)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)
-=======
-NAME        = minishell
-
-# Compilateur et flags
-CC          = cc
-CFLAGS      = -Wall -Wextra -Werror
-
-# Librairies externes si readline
-LIBS        = -lreadline
-
-# Répertoires
-SRC_DIR     = .
-PARSING_DIR = parsing
-EXEC_DIR    = exec
-
-# Fichiers sources
-SRCS        = $(SRC_DIR)/main.c \
-              $(PARSING_DIR)/utils.c \
-              $(EXEC_DIR)/executor.c
-
-# Objets
-OBJS        = $(SRCS:.c=.o)
-
-# En-têtes
-INCLUDES    = -I$(PARSING_DIR) -I$(EXEC_DIR)
-
-# Règles
-all: $(NAME)
-
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) $(INCLUDES) $(LIBS) -o $(NAME)
-
-%.o: %.c
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
-
-clean:
-	rm -f $(OBJS)
->>>>>>> mleineku
+	make -C $(LIBFT_DIR) clean
+	make -C $(LIBFT_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
-
-<<<<<<< HEAD
-re: fclean all
-
-.PHONY: all clean fclean re
-=======
-re: fclean all
->>>>>>> mleineku
+	make -C $(LIBFT_DIR) fclean

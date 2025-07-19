@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:58:16 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 13:41:41 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/19 16:13:07 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 t_token_type	get_token_type(const char *str)
 {
 	if (ft_strcmp(str, "|") == 0)
-		return (PIPE);
+		return (TK_PIPE);
 	if (ft_strcmp(str, "<") == 0)
 		return (REDIR_IN);
 	if (ft_strcmp(str, ">") == 0)
@@ -32,8 +32,8 @@ const char	*token_type_to_str(t_token_type type)
 {
 	if (type == WORD)
 		return ("WORD");
-	else if (type == PIPE)
-		return ("PIPE");
+	else if (type == TK_PIPE)
+		return ("TK_PIPE");
 	else if (type == REDIR_IN)
 		return ("REDIR_IN");
 	else if (type == REDIR_OUT)

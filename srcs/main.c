@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 14:15:32 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/19 16:39:22 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
 #include "syntax.h"
+#include "cmd.h"
 #include <readline/readline.h>
 #include <history.h>
 
@@ -21,9 +22,13 @@ void minishell_loop(void)
     char **tokens;
     int count;
     t_token *token_list;
+    t_command **commands;
+    t_garbage *poubelle;
+    int i = 0;
 
     while (1)
     {
+       poubelle = malloc(sizeof(t_garbage));
         input = readline("Minishell > ");
         if (!input)
             break;
@@ -38,7 +43,14 @@ void minishell_loop(void)
         tokens = split_words(input, &count);
         token_list = create_token_list(tokens, count);
         print_tokens(token_list);
+        commands = token_to_command(token_list, poubelle);
         free_token_list(token_list);
+        while(commands[i])
+        {
+            print_cmd(commands[i]);
+            i++;
+        }
+        i = 0;
         free_tokens_array(tokens, count);
         free(input);
     }
