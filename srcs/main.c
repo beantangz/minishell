@@ -3,15 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/19 16:39:22 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/19 17:52:20 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
 #include "syntax.h"
+#include "signals.h"
+#include "banner.h"
 #include "cmd.h"
 #include <readline/readline.h>
 #include <history.h>
@@ -58,6 +60,7 @@ void minishell_loop(void)
 }
 int	main(void)
 {
+    print_banner();
 	minishell_loop();
 	return (0);
 }

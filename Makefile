@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
+#    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/19 16:48:40 by mleineku         ###   ########.fr        #
+#    Updated: 2025/07/19 17:48:19 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,6 +23,8 @@ SRC_DIR     := srcs
 LEXER_DIR   := $(SRC_DIR)/parser/lexer
 SYNTAX_DIR  := $(SRC_DIR)/parser/syntax
 BUILTINS_DIR := $(SRC_DIR)/builtins
+SIGNALS_DIR := $(SRC_DIR)/signals
+BANNER_DIR := $(SRC_DIR)/banner
 LIBFT_DIR := libft_gc_malloc
 LIBFT := $(LIBFT_DIR)/libft.a
 
@@ -38,8 +40,10 @@ SRC := \
     $(SYNTAX_DIR)/syntax_pipe.c \
     $(SYNTAX_DIR)/syntax_quote.c \
     $(BUILTINS_DIR)/history.c \
-    garbage/garbage.c\
-    parsing_ml/create_cmd.c \
+    $(SIGNALS_DIR)/signals.c \
+    $(BANNER_DIR)/banner.c \
+    garbage/garbage.c \
+    parsing_ml/create_cmd.c
 
 # Fichiers objets
 OBJ := $(SRC:.c=.o)
