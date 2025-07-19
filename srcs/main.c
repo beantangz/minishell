@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 14:15:32 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/19 16:34:14 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 #include "syntax.h"
 #include <readline/readline.h>
 #include <history.h>
+#include "signals.h"
+#include "banner.h"
+
 
 void minishell_loop(void)
 {
@@ -24,6 +27,7 @@ void minishell_loop(void)
 
     while (1)
     {
+        setup_interactive_signals();
         input = readline("Minishell > ");
         if (!input)
             break;
@@ -31,6 +35,7 @@ void minishell_loop(void)
         handle_input_history(input);  // ajoute à l’historique
 
         if (check_all_syntax_errors(input))
+        
         {
             free(input);
             continue;
@@ -46,6 +51,7 @@ void minishell_loop(void)
 }
 int	main(void)
 {
+    print_banner();
 	minishell_loop();
 	return (0);
 }

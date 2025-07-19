@@ -6,7 +6,7 @@
 #    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/18 14:11:36 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/07/19 16:33:17 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,6 +23,8 @@ SRC_DIR     := srcs
 LEXER_DIR   := $(SRC_DIR)/parser/lexer
 SYNTAX_DIR  := $(SRC_DIR)/parser/syntax
 BUILTINS_DIR := $(SRC_DIR)/builtins
+SIGNALS_DIRS := $(SRC_DIR)/signals
+BANNER_DIRS := $(SRC_DIR)/banner
 
 # Fichiers sources
 SRC := \
@@ -35,7 +37,10 @@ SRC := \
     $(SYNTAX_DIR)/syntax_redir.c \
     $(SYNTAX_DIR)/syntax_pipe.c \
     $(SYNTAX_DIR)/syntax_quote.c \
-    $(BUILTINS_DIR)/history.c
+    $(BUILTINS_DIR)/history.c \
+    $(SIGNALS_DIRS)/signals.c \
+    $(BANNER_DIRS)/banner.c
+    
 
 # Fichiers objets
 OBJ := $(SRC:.c=.o)

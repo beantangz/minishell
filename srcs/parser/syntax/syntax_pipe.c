@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:56:41 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 13:41:24 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/19 15:53:16 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,15 @@ int	check_pipe_syntax(char *str, int *pos)
 	int	last_was_pipe;
 
 	i = 0;
-	last_was_pipe = 1; // Pour détecter un pipe en début de ligne
+	last_was_pipe = 1;
 	while (str[i])
 	{
-		int tmp = i;             // <-- Sauvegarde de la position actuelle
-		i = skip_quoted(str, i); // <-- On saute la chaîne entre quotes si il y en a
+		int tmp = i;           
+		i = skip_quoted(str, i);
 
-		if (i != tmp) {          // <-- Si on a sauté une quote, on considère qu'on a un mot valide
-			last_was_pipe = 0;   // donc plus un pipe juste avant
-			continue;            // on passe à la suite (nouvelle itération)
+		if (i != tmp) {
+			last_was_pipe = 0;
+			continue;
 		}
 
 		if (!str[i])
@@ -39,7 +39,7 @@ int	check_pipe_syntax(char *str, int *pos)
 			{
 				if (pos)
 					*pos = i;
-				return (1); // Pipe en début, fin ou double
+				return (1);
 			}
 			last_was_pipe = 1;
 		}
