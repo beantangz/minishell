@@ -1,0 +1,135 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   executor.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
+/*   Updated: 2025/07/16 17:09:04 by mleineku         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "exec.h"
+
+//creer un tableau de commande en initialisant les fd in et out en fonction des pipe/redir
+
+char	**token_list_to_argv(t_token *start, t_token *end, t_garbage **poubelle)
+{
+	int		count = 0;
+	t_token	*tmp;
+	char	**argv;
+	int		i = 0;
+
+	tmp = start;
+	while (tmp && tmp != end)
+	{
+		if (tmp->type == WORD)
+			count++;
+		tmp = tmp->next;
+	}
+	argv = gc_malloc(sizeof(char *) * (count + 1), poubelle);
+	if (!argv)
+		return (NULL);
+	tmp = start;
+	while (tmp && temp != end)
+	{
+		if (tmp->type == WORD)
+			argv[i++] = strdup(tmp->value, poubelle);
+		tmp = tmp->next;
+	}
+	argv[i] = NULL;
+	return (argv);
+}
+
+t_command	*init_cmd_seg(t_token *s, t_token *f, int pipe, t_garbage **p)
+{
+	t_command	cmd*;
+
+	cmd = gc_malloc(sizeof(t_command), p);
+	if (!cmd)
+		return (NULL);
+	cmd -> argv = token_list_to_argv(s, f, p);
+	cmd -> has_pipe = pipe;
+	cmd -> fd_in = STDIN_FILENO;
+	cmd -> fd_out = STDOUT_FILENO;
+	if (has_pipe)
+	{
+		pipe(cmd->pipe_fd);
+		cmd->fd_out = pipe_fd[1];
+	}
+	heredoc_info(s, e, cmd);
+	return (cmd);
+}
+
+int	count_commands(t_token *tokens)
+{
+	int count = 1;
+	while (token)
+	{
+		if (token->type == PIPE)
+			count++;
+		token = token->next;
+	}
+	return (count);
+}
+
+void	setup_pipe_fds(t_command **cmds, int i)
+{
+	if (i > 0)
+		cmds[i]->fd_in = cmds[i - 1]->pipe_fd[0];
+}
+
+
+void	heredoc_info(t_token *s, t_token *e, t_command *cmd, t_garbage **p)
+{
+	t_token *tmp = s;
+	while (tmp && tmp != e)
+	{
+		if (tmp->type == HEREDOC && tmp->next)
+		{
+			cmd->hd_limiter = strdup(tmp->next->value, p);
+			pipe(cmd->pipe_hd);
+			break;
+		}
+		tmp = tmp->next;
+	}
+}
+
+
+t_command **token_to_command(t_token *token, t_garbage **poubelle)
+{
+	int			cmd_count;
+	t_command	**commands;
+	t_token		*start;
+	t_token		*current;
+	int			i;
+
+	i = 0;
+	cmd_count = count_commands(token) + 1;
+	commands = gc_malloc(sizeof(t_command *) * cmd_count, poubelle);
+	if (!commands)
+		return (NULL);
+	start = token;
+	current = token;
+	while (current)
+	{
+		if (current->type == PIPE)
+		{
+			command[i] = init_cmd_seg(start, current, 1, poubelle);
+			if (i > 0)
+				setup_pipe_fds(commands, i);
+			start = current->next;
+			i++;
+		}
+		current = current -> next;
+	}
+	commands[i] = init_cmd_seg(s, NULL, 0);
+	if (i > 0)
+		setup_pipe_fds(commands, i);
+	commands[i + 1] = NULL;
+	return (commands);
+}
+
+
+
