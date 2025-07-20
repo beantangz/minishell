@@ -6,7 +6,7 @@
 #    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/19 17:48:19 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/07/20 19:40:33 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,6 +40,9 @@ SRC := \
     $(SYNTAX_DIR)/syntax_pipe.c \
     $(SYNTAX_DIR)/syntax_quote.c \
     $(BUILTINS_DIR)/history.c \
+    $(BUILTINS_DIR)/echo.c \
+    $(BUILTINS_DIR)/pwd.c \
+    $(BUILTINS_DIR)/cd.c \
     $(SIGNALS_DIR)/signals.c \
     $(BANNER_DIR)/banner.c \
     garbage/garbage.c \

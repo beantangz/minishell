@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   create_cmd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/20 18:07:42 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/20 18:55:32 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,7 @@ t_heredoc	*heredoc_add(t_heredoc **list, char *delimiter, t_garbage *p)
 
 void	parse_infiles(t_token *s, t_token *e, t_command *cmd, t_garbage *p)
 {
-	t_token		*tmp 
+	t_token		*tmp;
 	t_heredoc	*last_heredoc = NULL;
 
 	tmp = s;

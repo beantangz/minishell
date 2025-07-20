@@ -6,15 +6,23 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/18 13:46:46 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/19 18:02:25 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/20 19:42:49 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BUILTINS_H
 # define BUILTINS_H
 
-void	init_history(void);
+# include <stdbool.h>
+
 void	save_history(void);
 void	handle_input_history(char *line);
+
+bool	is_n_option(const char *str);
+void	ft_echo(char **args);
+
+void	ft_pwd(char **args);
+
+void ft_cd(char **args);
 
 #endif
