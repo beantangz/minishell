@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 18:43:10 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 23:26:34 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/20 17:17:36 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,15 @@ void	*gc_malloc(size_t size, t_garbage **caca)
 
 	addr = malloc(size);
 	new = malloc(sizeof(t_garbage));
+	if (!new)
+	{
+		cleanup(*caca);
+		exit(0);
+	}
 	current = *caca;
 	new->adr = addr;
 	if(!*caca)
-	{
 		*caca = new;
-	}
 	else
 	{
 		while(current->next != NULL)

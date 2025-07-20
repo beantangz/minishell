@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:10:18 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/20 14:29:15 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/20 17:48:03 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ typedef struct s_command
 	char		*infile;
 	char		*outfile;
 	int			append_out;
+	int			use_heredoc;
 }	t_command;
 
 char	**token_list_to_argv(t_token *start, t_token *end, t_garbage *poubelle);

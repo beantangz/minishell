@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/20 14:39:46 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/20 17:55:48 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,10 @@ t_command	*init_cmd_seg(t_token *s, t_token *f, int is_pipe, t_garbage *p)
 	cmd -> fd_in = STDIN_FILENO;
 	cmd -> fd_out = STDOUT_FILENO;
 	cmd -> heredocs = NULL;
+	cmd -> infile = NULL;
+	cmd -> outfile = NULL;
+	cmd -> append_out = 0;
+	cmd -> use_heredoc = 0;
 	if (cmd -> has_pipe)
 	{
 		pipe(cmd->pipe_fd);
@@ -111,40 +115,40 @@ t_heredoc	*heredoc_add(t_heredoc **list, char *delimiter, t_garbage *p)
 	return new;
 }
 
-// Parse here_docs dans un segment tokens start -> end (end exclu)
-int	parse_heredocs(t_token *start, t_token *end, t_command *cmd, t_garbage *p)
+void	parse_infiles(t_token *s, t_token *e, t_command *cmd, t_garbage *p)
 {
-	t_token *tmp = start;
-	while (tmp && tmp != end)
-	{
-		if (tmp->type == HEREDOC && tmp->next && tmp->next->type == WORD)
-			heredoc_add(&cmd->heredocs, tmp->next->value, p);
-		tmp = tmp->next;
-	}
-	return 0;
-}
+	t_token *tmp;
+	t_heredoc *last_heredoc = NULL;
 
-void	parse_redirections(t_token *start, t_token *end, t_command *cmd, t_garbage *p)
-{
-	t_token *tmp = start;
-
-	while (tmp && tmp != end)
+	tmp = s;
+	while (tmp && tmp != e)
 	{
-		if ((tmp->type == REDIR_IN || tmp->type == REDIR_OUT ||
-			 tmp->type == REDIR_APPEND) && tmp->next && tmp->next->type == WORD)
+		if ((tmp->type == REDIR_IN || tmp->type == REDIR_OUT || tmp->type == REDIR_APPEND ||
+			 tmp->type == HEREDOC) && tmp->next && tmp->next->type == WORD)
 		{
 			if (tmp->type == REDIR_IN)
+			{
 				cmd->infile = ft_strdup(tmp->next->value, p);
-			else
+				cmd->use_heredoc = 0;
+			}
+			else if (tmp->type == REDIR_OUT || tmp->type == REDIR_APPEND)
 			{
 				cmd->outfile = ft_strdup(tmp->next->value, p);
 				cmd->append_out = (tmp->type == REDIR_APPEND);
+			}
+			else if (tmp->type == HEREDOC)
+			{
+				last_heredoc = heredoc_add(&cmd->heredocs, tmp->next->value, p);
+				cmd->use_heredoc = 1;
 			}
 			tmp = tmp->next;
 		}
 		tmp = tmp->next;
 	}
+	if (cmd->use_heredoc && last_heredoc)
+		cmd->infile = ft_strdup(last_heredoc->delimiter, p);
 }
+
 
 
 t_command **token_to_command(t_token *token, t_garbage *poubelle)
@@ -167,8 +171,7 @@ t_command **token_to_command(t_token *token, t_garbage *poubelle)
 		if (current->type == TK_PIPE)
 		{
 			commands[i] = init_cmd_seg(start, current, 1, poubelle);
-			parse_heredocs(start, current, commands[i], poubelle);
-			parse_redirections(start, current, commands[i], poubelle);
+			parse_infiles(start, current, commands[i], poubelle);
 			if (i > 0)
 				setup_pipe_fds(commands, i);
 			start = current->next;
@@ -177,8 +180,7 @@ t_command **token_to_command(t_token *token, t_garbage *poubelle)
 		current = current -> next;
 	}
 	commands[i] = init_cmd_seg(start, NULL, 0, poubelle);
-	parse_heredocs(start, NULL, commands[i], poubelle);
-	parse_redirections(start, NULL, commands[i], poubelle);
+	parse_infiles(start, NULL, commands[i], poubelle);
 	if (i > 0)
 		setup_pipe_fds(commands, i);
 	commands[i + 1] = NULL;
@@ -198,6 +200,7 @@ void	print_cmd(t_command *cmd)
 	printf("has_pipe = %d\n", cmd -> has_pipe);
 	printf("infile : %s\n", cmd->infile);
 	printf("outfile : %s\n", cmd->outfile);
+	printf("has use_heredoc : %d\n", cmd->use_heredoc);
 	printf("append ? : %d\n", cmd -> append_out);
 	printf("\n");
 }
