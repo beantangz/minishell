@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:10:18 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/19 16:35:43 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/20 14:29:15 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,26 @@
 #include "lexer.h"
 #include "garbage.h"
 
+typedef struct s_heredoc
+{
+	char	*delimiter;
+	int		piped_fd[2];
+	struct	s_heredoc *next;
+}	t_heredoc;
+
 typedef struct s_command
 {
-	char	**argv;
-	int		fd_in;
-	int		fd_out;
-	int		pipe_fd[2];
-	int		has_pipe;
-	pid_t	pid;
-	char	*hd_limiter;
-	int		pipe_hd[2];
+	char		**argv;
+	int			fd_in;
+	int			fd_out;
+	int			pipe_fd[2];
+	int			has_pipe;
+	pid_t		pid;
+	int			pipe_hd[2];
+	t_heredoc	*heredocs;
+	char		*infile;
+	char		*outfile;
+	int			append_out;
 }	t_command;
 
 char	**token_list_to_argv(t_token *start, t_token *end, t_garbage *poubelle);
