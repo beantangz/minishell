@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/20 17:55:48 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/20 18:07:42 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,37 +117,38 @@ t_heredoc	*heredoc_add(t_heredoc **list, char *delimiter, t_garbage *p)
 
 void	parse_infiles(t_token *s, t_token *e, t_command *cmd, t_garbage *p)
 {
-	t_token *tmp;
-	t_heredoc *last_heredoc = NULL;
+	t_token		*tmp 
+	t_heredoc	*last_heredoc = NULL;
 
 	tmp = s;
 	while (tmp && tmp != e)
 	{
-		if ((tmp->type == REDIR_IN || tmp->type == REDIR_OUT || tmp->type == REDIR_APPEND ||
-			 tmp->type == HEREDOC) && tmp->next && tmp->next->type == WORD)
+		if ((tmp->type == REDIR_IN || tmp->type == REDIR_OUT ||
+			 tmp->type == REDIR_APPEND || tmp->type == HEREDOC)
+			&& tmp->next && tmp->next->type == WORD)
 		{
-			if (tmp->type == REDIR_IN)
+			if (tmp->type == HEREDOC)
+			{
+				last_heredoc = heredoc_add(&cmd->heredocs, tmp->next->value, p);
+				cmd->infile = ft_strdup(tmp->next->value, p);
+				cmd->use_heredoc = 1;
+			}
+			else if (tmp->type == REDIR_IN)
 			{
 				cmd->infile = ft_strdup(tmp->next->value, p);
-				cmd->use_heredoc = 0;
+				cmd->use_heredoc = 0;  // priorité au fichier (car dernier vu)
 			}
-			else if (tmp->type == REDIR_OUT || tmp->type == REDIR_APPEND)
+			else
 			{
 				cmd->outfile = ft_strdup(tmp->next->value, p);
 				cmd->append_out = (tmp->type == REDIR_APPEND);
-			}
-			else if (tmp->type == HEREDOC)
-			{
-				last_heredoc = heredoc_add(&cmd->heredocs, tmp->next->value, p);
-				cmd->use_heredoc = 1;
 			}
 			tmp = tmp->next;
 		}
 		tmp = tmp->next;
 	}
-	if (cmd->use_heredoc && last_heredoc)
-		cmd->infile = ft_strdup(last_heredoc->delimiter, p);
 }
+
 
 
 
