@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:38 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/21 18:04:02 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/21 23:21:55 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,14 +62,25 @@ char	*get_path(char *cmd, char **env, t_garbage *p)
 	return (result);
 }
 
+
 void	launch_command(t_command **cmds, char **env, int i, t_garbage *p)
 {
 	cmds[i]->pid = fork();
 	if (cmds[i]->pid == 0)
 		exec_child(cmds, i, env, p);
 	else
-		close_fds(cmds[i]);
+	{
+		if (cmds[i]->fd_in != STDIN_FILENO)
+			close(cmds[i]->fd_in);
+		if (cmds[i]->fd_out != STDOUT_FILENO)
+			close(cmds[i]->fd_out);
+		if (cmds[i]->pipe_fd[1] >= 0)
+			close(cmds[i]->pipe_fd[1]);
+		if (i > 0 && cmds[i - 1]->pipe_fd[0] >= 0)
+			close(cmds[i - 1]->pipe_fd[0]);
+	}
 }
+
 
 void wait_all(t_command **cmds)
 {
@@ -106,13 +117,8 @@ void	exec_pipeline(t_command **cmds, char **env, t_garbage *p)
 		}
 		if (cmds[i]->fd_out == STDOUT_FILENO)
 			cmds[i]->fd_out = cmds[i]->pipe_fd[1];
-		else
-			close(cmds[i]->pipe_fd[1]);
 		if (cmds[i + 1]->fd_in == STDIN_FILENO)
 			cmds[i + 1]->fd_in = cmds[i]->pipe_fd[0];
-		else
-			close(cmds[i + 1]->pipe_fd[0]);
-
 		i++;
 	}
 	i = 0;

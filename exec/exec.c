@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:28:06 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/21 16:16:35 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/21 22:56:26 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,30 +49,21 @@ void	setup_heredoc(t_command *cmd)
 	}
 }
 
-void	close_all_pipes(t_command **cmds)
+void	close_unused_pipes(t_command **cmds, int i)
 {
-	int			i;
-	t_heredoc	*hd;
+	int	j;
 
-	i = 0;
-	while (cmds[i])
+	j = 0;
+	while (cmds[j])
 	{
-		if (cmds[i]->pipe_fd[0] >= 0)
-			close(cmds[i]->pipe_fd[0]);
-		if (cmds[i]->pipe_fd[1] >= 0)
-			close(cmds[i]->pipe_fd[1]);
-		hd = cmds[i] -> heredocs;
-		while (hd)
-		{
-			if (hd->pipe_fd[0] >= 0)
-				close(hd->pipe_fd[0]);
-			if (hd->pipe_fd[1] >= 0)
-				close(hd->pipe_fd[1]);
-			hd = hd->next;
-		}
-		i++;
+		if (j != i - 1 && cmds[j]->pipe_fd[0] >= 0)
+			close(cmds[j]->pipe_fd[0]);
+		if (j != i && cmds[j]->pipe_fd[1] >= 0)
+			close(cmds[j]->pipe_fd[1]);
+		j++;
 	}
 }
+
 
 void	close_fds(t_command *cmd)
 {
@@ -80,6 +71,10 @@ void	close_fds(t_command *cmd)
 		close(cmd->fd_in);
 	if (cmd->fd_out != STDOUT_FILENO)
 		close(cmd->fd_out);
+	if (cmd->pipe_fd[0] >= 0)
+		close(cmd->pipe_fd[0]);
+	if (cmd->pipe_fd[1] >= 0)
+		close(cmd->pipe_fd[1]);
 }
 
 void	handle_redirections(t_command *cmd)
@@ -118,7 +113,13 @@ void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
 		dup2(cmds[i]->fd_in, STDIN_FILENO);
 	if (cmds[i]->fd_out != STDOUT_FILENO)
 		dup2(cmds[i]->fd_out, STDOUT_FILENO);
-	close_all_pipes(cmds);
+	if (cmds[i]->pipe_fd[0] >= 0)
+		close(cmds[i]->pipe_fd[0]);
+	if (cmds[i]->pipe_fd[1] >= 0)
+		close(cmds[i]->pipe_fd[1]);
+	if (i > 0 && cmds[i - 1]->pipe_fd[0] >= 0)
+		close(cmds[i - 1]->pipe_fd[0]);
+	close_unused_pipes(cmds, i);
 	if (!cmds[i]->argv || !cmds[i]->argv[0])
 		exit(0);
 	execve(get_path(cmds[i]->argv[0], env, p), cmds[i]->argv, env);

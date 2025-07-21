@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/21 17:49:45 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/21 23:18:50 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,12 +84,6 @@ int	count_commands(t_token *token)
 	return (count);
 }
 
-void	setup_pipe_fds(t_command **cmds, int i)
-{
-	if (i > 0)
-		cmds[i]->fd_in = cmds[i - 1]->pipe_fd[0];
-}
-
 
 // Ajoute un heredoc à la liste
 t_heredoc	*heredoc_add(t_heredoc **list, char *delimiter, t_garbage *p)
@@ -146,8 +140,6 @@ void	parse_infiles(t_token *s, t_token *e, t_command *cmd, t_garbage *p)
 }
 
 
-
-
 t_command **token_to_command(t_token *token, t_garbage *poubelle)
 {
 	int			cmd_count;
@@ -169,8 +161,6 @@ t_command **token_to_command(t_token *token, t_garbage *poubelle)
 		{
 			commands[i] = init_cmd_seg(start, current, 1, poubelle);
 			parse_infiles(start, current, commands[i], poubelle);
-			if (i > 0)
-				setup_pipe_fds(commands, i);
 			start = current->next;
 			i++;
 		}
@@ -178,8 +168,6 @@ t_command **token_to_command(t_token *token, t_garbage *poubelle)
 	}
 	commands[i] = init_cmd_seg(start, NULL, 0, poubelle);
 	parse_infiles(start, NULL, commands[i], poubelle);
-	if (i > 0)
-		setup_pipe_fds(commands, i);
 	commands[i + 1] = NULL;
 	return (commands);
 }
