@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:26:31 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/19 16:15:47 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/21 19:15:02 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LEXER_H
 # define LEXER_H
 
+# include "libft.h"
 # include <ctype.h>
 # include <readline/history.h>
 # include <readline/readline.h>
@@ -38,11 +39,12 @@ typedef struct s_token
 	struct s_token	*next;
 }					t_token;
 
-int					ft_strcmp(const char *s1, const char *s2);
-char				**split_words(const char *line, int *count);
+char	**split_words(const char *line, int *count, t_garbage **poubelle);
 t_token_type		get_token_type(const char *str);
 const char			*token_type_to_str(t_token_type type);
-t_token				*create_token_list(char **tokens, int count);
+t_token				*create_token_list(char **tokens, int count,
+						t_garbage **poubelle);
+
 int					check_syntax_errors(char *input);
 void				print_tokens(t_token *token_list);
 void				free_token_list(t_token *token_list);

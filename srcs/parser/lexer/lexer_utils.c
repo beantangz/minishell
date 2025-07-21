@@ -6,29 +6,32 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:18:14 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 13:41:47 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/21 19:13:24 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
 #include "syntax.h"
-
-int	ft_strcmp(const char *s1, const char *s2)
-{
-	while (*s1 && *s2 && (*s1 == *s2))
-	{
-		s1++;
-		s2++;
-	}
-	return ((unsigned char)*s1 - (unsigned char)*s2);
-}
+#include <string.h> // memcpy
 
 static int	is_space(char c)
 {
 	return (c == ' ' || c == '\t' || c == '\n');
 }
 
-static char	*extract_quoted(const char **line)
+static char	*ft_strdup_range(const char *start, size_t len, t_garbage **poubelle)
+{
+	char	*tmp;
+
+	tmp = gc_malloc(len + 1, poubelle);
+	if (!tmp)
+		return (NULL);
+	ft_memcpy(tmp, start, len);
+	tmp[len] = '\0';
+	return (ft_strdup(tmp, *poubelle));
+}
+
+static char	*extract_quoted(const char **line, t_garbage **poubelle)
 {
 	char		quote;
 	const char	*start;
@@ -41,18 +44,18 @@ static char	*extract_quoted(const char **line)
 		(*line)++;
 	if (**line != quote)
 		return (NULL);
-	result = strndup(start, *line - start);
+	result = ft_strdup_range(start, *line - start, poubelle);
 	(*line)++;
 	return (result);
 }
 
-static char	*extract_word(const char **line)
+static char	*extract_word(const char **line, t_garbage **poubelle)
 {
 	const char	*start;
 	size_t		len;
 
 	if (**line == '\'' || **line == '"')
-		return (extract_quoted(line));
+		return (extract_quoted(line, poubelle));
 	start = *line;
 	len = 0;
 	while (**line && !is_space(**line) && **line != '|' && **line != '<'
@@ -63,7 +66,26 @@ static char	*extract_word(const char **line)
 	}
 	if (len == 0)
 		return (NULL);
-	return (strndup(start, len));
+	return (ft_strdup_range(start, len, poubelle));
+}
+
+static char	**gc_realloc_array(char **old, int old_count, int new_count, t_garbage **poubelle)
+{
+	char	**new_arr;
+	int		i;
+
+	new_arr = gc_malloc(sizeof(char *) * new_count, poubelle);
+	if (!new_arr)
+		return (NULL);
+	i = 0;
+	while (i < old_count)
+	{
+		new_arr[i] = old[i];
+		i++;
+	}
+	if (old)
+		free(old);
+	return (new_arr);
 }
 
 void	free_words(char **words, int count)
@@ -76,12 +98,29 @@ void	free_words(char **words, int count)
 	free(words);
 }
 
-char	**split_words(const char *line, int *count)
+static char	**add_word(char **words, int *count, char *word, t_garbage **poubelle)
+{
+	char	**new_words;
+
+	if (!word)
+		return (words);
+	new_words = gc_realloc_array(words, *count, *count + 2, poubelle);
+	if (!new_words)
+	{
+		free(word);
+		return (NULL);
+	}
+	new_words[*count] = word;
+	(*count)++;
+	new_words[*count] = NULL;
+	return (new_words);
+}
+
+char	**split_words(const char *line, int *count, t_garbage **poubelle)
 {
 	char	**words;
 	int		i;
 	char	*word;
-	char	**tmp;
 
 	words = NULL;
 	i = 0;
@@ -95,42 +134,32 @@ char	**split_words(const char *line, int *count)
 		{
 			if ((*line == '<' || *line == '>') && *(line + 1) == *line)
 			{
-				word = strndup(line, 2);
+				word = ft_strdup_range(line, 2, poubelle);
 				line += 2;
 			}
 			else
 			{
-				word = strndup(line, 1);
+				word = ft_strdup_range(line, 1, poubelle);
 				line++;
 			}
-			tmp = realloc(words, sizeof(char *) * (i + 2));
-			if (!tmp)
-			{
-				free_words(words, i);
+			words = add_word(words, &i, word, poubelle);
+			if (!words)
 				return (NULL);
-			}
-			words = tmp;
-			words[i++] = word;
 			continue ;
 		}
-		word = extract_word(&line);
+		word = extract_word(&line, poubelle);
 		if (!word)
 		{
 			free_words(words, i);
 			return (NULL);
 		}
-		tmp = realloc(words, sizeof(char *) * (i + 2));
-		if (!tmp)
+		words = add_word(words, &i, word, poubelle);
+		if (!words)
 		{
-			free(word);
 			free_words(words, i);
 			return (NULL);
 		}
-		words = tmp;
-		words[i++] = word;
 	}
-	if (words)
-		words[i] = NULL;
 	*count = i;
 	return (words);
 }

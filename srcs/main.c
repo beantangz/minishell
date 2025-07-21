@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/20 19:39:56 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/21 19:15:32 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,17 +22,17 @@ int handle_builtin(t_command **commands)
 {
     if (commands && commands[0] && commands[0]->argv && commands[0]->argv[0])
     {
-        if (ft_strcmp(commands[0]->argv[0], "echo") == 0)
+        if (ft_strncmp(commands[0]->argv[0], "echo", 5) == 0)
         {
             ft_echo(commands[0]->argv);
             return 1; // builtin exécuté
         }
-        else if (ft_strcmp(commands[0]->argv[0], "pwd") == 0)
+        else if (ft_strncmp(commands[0]->argv[0], "pwd", 4) == 0)
         {
             ft_pwd(commands[0]->argv);
             return 1;
         }
-        else if (ft_strcmp(commands[0]->argv[0], "cd") == 0)
+        else if (ft_strncmp(commands[0]->argv[0], "cd", 3) == 0)
         {
             ft_cd(commands[0]->argv);
             return 1;
@@ -59,14 +59,14 @@ void	minishell_loop(void)
 		input = readline("Minishell > ");
 		if (!input)
 			break ;
-		handle_input_history(input); // ajoute à l’historique
+		handle_input_history(input);
 		if (check_all_syntax_errors(input))
 		{
 			free(input);
 			continue ;
 		}
-		tokens = split_words(input, &count);
-		token_list = create_token_list(tokens, count);
+		tokens = split_words(input, &count, &poubelle);
+		token_list = create_token_list(tokens, count, &poubelle);
 		commands = token_to_command(token_list, poubelle);
 		if (handle_builtin(commands))
 		{
@@ -85,7 +85,7 @@ void	minishell_loop(void)
 		free_tokens_array(tokens, count);
 		free(input);
 	}
-	save_history(); // sauvegarde à la sortie
+	save_history();
 }
 int	main(void)
 {
