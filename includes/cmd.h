@@ -6,12 +6,12 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:10:18 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/20 17:48:03 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:15:12 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef EXEC_H
-# define EXEC_H
+#ifndef CMD_H
+# define CMD_H
 
 #include "lexer.h"
 #include "garbage.h"
@@ -19,7 +19,7 @@
 typedef struct s_heredoc
 {
 	char	*delimiter;
-	int		piped_fd[2];
+	int		pipe_fd[2];
 	struct	s_heredoc *next;
 }	t_heredoc;
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/20 19:39:56 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:26:07 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include "lexer.h"
 #include "signals.h"
 #include "syntax.h"
+#include "exec.h"
 #include <readline/readline.h>
 
 int handle_builtin(t_command **commands)
@@ -41,7 +42,7 @@ int handle_builtin(t_command **commands)
     return 0; // pas un builtin
 }
 
-void	minishell_loop(void)
+void	minishell_loop(char **env)
 {
 	char		*input;
 	char		**tokens;
@@ -49,9 +50,8 @@ void	minishell_loop(void)
 	t_token		*token_list;
 	t_command	**commands;
 	t_garbage	*poubelle;
-	int			i;
 
-	i = 0;
+
 	setup_interactive_signals();
 	while (1)
 	{
@@ -59,7 +59,7 @@ void	minishell_loop(void)
 		input = readline("Minishell > ");
 		if (!input)
 			break ;
-		handle_input_history(input); // ajoute à l’historique
+		handle_input_history(input);
 		if (check_all_syntax_errors(input))
 		{
 			free(input);
@@ -74,22 +74,18 @@ void	minishell_loop(void)
 			free(input);
 			continue ;
 		}
-		print_tokens(token_list);
 		free_token_list(token_list);
-		while (commands[i])
-		{
-			print_cmd(commands[i]);
-			i++;
-		}
-		i = 0;
+		exec_pipeline(commands, env, poubelle);
 		free_tokens_array(tokens, count);
 		free(input);
 	}
-	save_history(); // sauvegarde à la sortie
+	save_history();
 }
-int	main(void)
+int	main(int ac, char **av, char **env)
 {
+	(void)ac;
+	(void)av;
 	print_banner();
-	minishell_loop();
+	minishell_loop(env);
 	return (0);
 }

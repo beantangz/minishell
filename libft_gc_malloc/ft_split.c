@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 21:11:08 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/15 22:28:24 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/21 16:02:39 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,6 @@ char	**ft_split(char const *s, char c, t_garbage *poubelle)
 	if (!s)
 		return (NULL);
 	result = gc_malloc((count_words(s, c) + 1) * sizeof(char *), &poubelle);
-	if (!result)
-		return (NULL);
 	i = 0;
 	while (*s)
 	{

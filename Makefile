@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
+#    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/20 19:40:33 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/07/21 16:28:30 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,7 +46,9 @@ SRC := \
     $(SIGNALS_DIR)/signals.c \
     $(BANNER_DIR)/banner.c \
     garbage/garbage.c \
-    parsing_ml/create_cmd.c
+    parsing_ml/create_cmd.c \
+    exec/exec.c \
+    exec/exec_utils.c
 
 # Fichiers objets
 OBJ := $(SRC:.c=.o)

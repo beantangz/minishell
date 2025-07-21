@@ -1,0 +1,106 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exec_utils.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/21 15:29:38 by mleineku          #+#    #+#             */
+/*   Updated: 2025/07/21 17:08:10 by mleineku         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "exec.h"
+
+char	*get_env(char *name, char **env)
+{
+	int		i;
+	size_t		len;
+
+	len = ft_strlen(name);
+	i = 0;
+	while (env[i])
+	{
+		if (ft_strncmp(env[i], name, len) == 0 && env[i][len] == '=')
+			return (env[i] + len + 1);
+		i++;
+	}
+	return (NULL);
+}
+
+static char	*search_in_paths(char **paths, char *cmd, t_garbage *p)
+{
+	char	*this_path;
+	char	*exxec;
+	int		i;
+
+	i = 0;
+	while (paths[i])
+	{
+		this_path = ft_strjoin(paths[i], "/", p);
+		exxec = ft_strjoin(this_path, cmd, p);
+		if (access(exxec, F_OK | X_OK) == 0)
+			return (exxec);
+		i++;
+	}
+	return (NULL);
+}
+
+char	*get_path(char *cmd, char **env, t_garbage *p)
+{
+	char	**path;
+	char	*env_path;
+	char	*result;
+
+	env_path = get_env("PATH", env);
+	if (!env_path)
+		return (NULL);
+	path = ft_split(env_path, ':', p);
+	if (!path)
+		return (NULL);
+	result = search_in_paths(path, cmd, p);
+	return (result);
+}
+
+void	launch_command(t_command **cmds, char **env, int i, t_garbage *p)
+{
+	cmds[i]->pid = fork();
+	if (cmds[i]->pid == 0)
+		exec_child(cmds, i, env, p);
+	else
+		close_fds(cmds[i]);
+}
+
+void wait_all(t_command **cmds)
+{
+	int i;
+	int status;
+
+	i = 0;
+	while (cmds[i])
+	{
+		if (cmds[i]->pid > 0)
+			waitpid(cmds[i]->pid, &status, 0);
+		i++;
+	}
+}
+
+
+void	exec_pipeline(t_command **cmds, char **env, t_garbage *p)
+{
+	int	i;
+
+	i = 0;
+	while (cmds[i])
+	{
+		setup_heredoc(cmds[i]);
+		i++;
+	}
+	i = 0;
+	while (cmds[i])
+	{
+		launch_command(cmds, env, i, p);
+		i++;
+	}
+	wait_all(cmds);
+}
