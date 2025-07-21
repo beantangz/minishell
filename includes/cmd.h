@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:10:18 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/21 17:15:12 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:48:26 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ typedef struct s_command
 	int			pipe_fd[2];
 	int			has_pipe;
 	pid_t		pid;
-	int			pipe_hd[2];
 	t_heredoc	*heredocs;
 	char		*infile;
 	char		*outfile;

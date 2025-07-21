@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:38 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/21 17:08:10 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/21 18:04:02 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,25 @@ void	exec_pipeline(t_command **cmds, char **env, t_garbage *p)
 	while (cmds[i])
 	{
 		setup_heredoc(cmds[i]);
+		i++;
+	}
+	i = 0;
+	while (cmds[i + 1])
+	{
+		if (pipe(cmds[i]->pipe_fd) == -1)
+		{
+			perror("pipe");
+			exit(1);
+		}
+		if (cmds[i]->fd_out == STDOUT_FILENO)
+			cmds[i]->fd_out = cmds[i]->pipe_fd[1];
+		else
+			close(cmds[i]->pipe_fd[1]);
+		if (cmds[i + 1]->fd_in == STDIN_FILENO)
+			cmds[i + 1]->fd_in = cmds[i]->pipe_fd[0];
+		else
+			close(cmds[i + 1]->pipe_fd[0]);
+
 		i++;
 	}
 	i = 0;

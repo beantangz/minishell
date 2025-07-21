@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   create_cmd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/20 18:55:32 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/21 17:49:45 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,6 @@ t_command	*init_cmd_seg(t_token *s, t_token *f, int is_pipe, t_garbage *p)
 	t_command	*cmd;
 
 	cmd = gc_malloc(sizeof(t_command), &p);
-	if (!cmd)
-		return (NULL);
 	cmd -> argv = token_list_to_argv(s, f, p);
 	cmd -> has_pipe = is_pipe;
 	cmd -> fd_in = STDIN_FILENO;
@@ -68,11 +66,9 @@ t_command	*init_cmd_seg(t_token *s, t_token *f, int is_pipe, t_garbage *p)
 	cmd -> outfile = NULL;
 	cmd -> append_out = 0;
 	cmd -> use_heredoc = 0;
-	if (cmd -> has_pipe)
-	{
-		pipe(cmd->pipe_fd);
-		cmd->fd_out = cmd ->pipe_fd[1];
-	}
+	cmd->pid = -1;
+	cmd->pipe_fd[0] = -1;
+	cmd->pipe_fd[1] = -1;
 	return (cmd);
 }
 
