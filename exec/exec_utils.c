@@ -6,11 +6,12 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:38 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/21 23:21:55 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/22 22:41:15 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "exec.h"
+#include "exit_status.h"
 
 char	*get_env(char *name, char **env)
 {
@@ -91,7 +92,16 @@ void wait_all(t_command **cmds)
 	while (cmds[i])
 	{
 		if (cmds[i]->pid > 0)
+		{
 			waitpid(cmds[i]->pid, &status, 0);
+			if (cmds[i + 1] == NULL)
+			{
+				if (WIFEXITED(status))
+					g_exit_status = WEXITSTATUS(status);
+				else if (WIFSIGNALED(status))
+					g_exit_status = 128 + WTERMSIG(status);
+			}
+		}
 		i++;
 	}
 }

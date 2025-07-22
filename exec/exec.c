@@ -6,11 +6,12 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:28:06 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/21 22:56:26 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/22 14:44:53 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "exec.h"
+#include "exit_status.h"
 
 void	setup_heredoc(t_command *cmd)
 {
