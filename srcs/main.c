@@ -3,43 +3,44 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/22 00:37:51 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/23 00:13:17 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "banner.h"
 #include "builtins.h"
 #include "cmd.h"
+#include "exec.h"
+#include "expansion.h"
 #include "lexer.h"
 #include "signals.h"
 #include "syntax.h"
-#include "exec.h"
 #include <readline/readline.h>
 
-int handle_builtin(t_command **commands)
+int	handle_builtin(t_command **commands)
 {
-    if (commands && commands[0] && commands[0]->argv && commands[0]->argv[0])
-    {
-        if (ft_strcmp(commands[0]->argv[0], "echo") == 0)
-        {
-            ft_echo(commands[0]->argv);
-            return 1; // builtin exécuté
-        }
-        else if (ft_strcmp(commands[0]->argv[0], "pwd") == 0)
-        {
-            ft_pwd(commands[0]->argv);
-            return 1;
-        }
-        else if (ft_strcmp(commands[0]->argv[0], "cd") == 0)
-        {
-            ft_cd(commands[0]->argv);
-            return 1;
-        }
-    }
-    return 0; // pas un builtin
+	if (commands && commands[0] && commands[0]->argv && commands[0]->argv[0])
+	{
+		if (ft_strcmp(commands[0]->argv[0], "echo") == 0)
+		{
+			ft_echo(commands[0]->argv);
+			return (1); // builtin exécuté
+		}
+		else if (ft_strcmp(commands[0]->argv[0], "pwd") == 0)
+		{
+			ft_pwd(commands[0]->argv);
+			return (1);
+		}
+		else if (ft_strcmp(commands[0]->argv[0], "cd") == 0)
+		{
+			ft_cd(commands[0]->argv);
+			return (1);
+		}
+	}
+	return (0); // pas un builtin
 }
 
 void	minishell_loop(char **env)
@@ -51,14 +52,16 @@ void	minishell_loop(char **env)
 	t_command	**commands;
 	t_garbage	*poubelle;
 
-
 	setup_interactive_signals();
 	while (1)
 	{
 		poubelle = malloc(sizeof(t_garbage));
 		input = readline("Minishell > ");
 		if (!input)
+		{
+			write(1, "exit\n", 5);
 			break ;
+		}
 		handle_input_history(input);
 		if (check_all_syntax_errors(input))
 		{
@@ -68,6 +71,7 @@ void	minishell_loop(char **env)
 		tokens = split_words(input, &count);
 		token_list = create_token_list(tokens, count);
 		commands = token_to_command(token_list, poubelle);
+		expand_all_exit_status(commands, &poubelle);
 		if (handle_builtin(commands))
 		{
 			free_tokens_array(tokens, count);

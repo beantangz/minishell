@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
+#    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/21 16:28:30 by mleineku         ###   ########.fr        #
+#    Updated: 2025/07/22 23:46:57 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ CFLAGS  := -Wall -Wextra -Werror -Iincludes
 LIBS    := -lreadline
 
 # Projet
-NAME    := minishell_lexer
+NAME    := minishell
 
 # Répertoires
 SRC_DIR     := srcs
@@ -48,7 +48,9 @@ SRC := \
     garbage/garbage.c \
     parsing_ml/create_cmd.c \
     exec/exec.c \
-    exec/exec_utils.c
+    exec/exec_utils.c \
+    exit_status/exit_status.c \
+    srcs/expansion/expand_exit_status.c
 
 # Fichiers objets
 OBJ := $(SRC:.c=.o)
