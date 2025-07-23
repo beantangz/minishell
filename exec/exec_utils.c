@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:38 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/22 22:41:15 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/07/23 15:49:59 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,13 @@ char	*get_path(char *cmd, char **env, t_garbage *p)
 	char	*env_path;
 	char	*result;
 
+	if (ft_strchr(cmd, '/'))
+	{
+		if (access(cmd, X_OK) == 0)
+			return(cmd);
+		else
+			return (NULL);
+	}
 	env_path = get_env("PATH", env);
 	if (!env_path)
 		return (NULL);

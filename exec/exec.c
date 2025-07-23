@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:28:06 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/23 15:26:21 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/23 15:45:33 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "exec.h"
 #include "exit_status.h"
+#include <sys/stat.h>
 
 void	setup_heredoc(t_command *cmd)
 {
@@ -105,8 +106,6 @@ void	handle_redirections(t_command *cmd)
 		cmd->fd_out = fd;
 	}
 }
-
-#include <sys/stat.h>
 
 int	is_directory(const char *path)
 {
