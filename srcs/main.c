@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/23 15:06:05 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/23 16:06:00 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,20 @@ int	handle_builtin(t_command **commands)
 	return (0); // pas un builtin
 }
 
+static int	is_line_empty(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] != ' ' && str[i] != '\t' && str[i] != '\n')
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
 void	minishell_loop(char **env)
 {
 	char		*input;
@@ -63,6 +77,11 @@ void	minishell_loop(char **env)
 			break ;
 		}
 		handle_input_history(input);
+		if (is_line_empty(input))
+		{
+			free(input);
+			continue ;
+		}
 		if (check_all_syntax_errors(input))
 		{
 			free(input);
