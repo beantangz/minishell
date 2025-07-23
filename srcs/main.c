@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/23 00:13:17 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/07/23 15:06:05 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ void	minishell_loop(char **env)
 		tokens = split_words(input, &count);
 		token_list = create_token_list(tokens, count);
 		commands = token_to_command(token_list, poubelle);
-		expand_all_exit_status(commands, &poubelle);
+		expand_all_variables(commands, &poubelle);
 		if (handle_builtin(commands))
 		{
 			free_tokens_array(tokens, count);
