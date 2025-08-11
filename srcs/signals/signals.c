@@ -6,14 +6,14 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 17:42:40 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/19 18:12:03 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/09 11:40:26 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "signals.h"
+#include <readline/readline.h>
 #include <signal.h>
 #include <unistd.h>
-#include <readline/readline.h>
 
 void	handle_sigint(int signum)
 {

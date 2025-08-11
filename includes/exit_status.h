@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exit_status.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 14:44:18 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/22 14:44:27 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/09 11:37:38 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EXIT_STATUS_H
 # define EXIT_STATUS_H
 
-extern int g_exit_status;
+extern int	g_exit_status;
 
 #endif

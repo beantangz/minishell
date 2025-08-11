@@ -6,16 +6,16 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 19:24:01 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 13:41:12 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/09 11:40:23 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
 #include "syntax.h"
 
-int skip_quoted(const char *str, int i)
+int	skip_quoted(const char *str, int i)
 {
-	char quote;
+	char	quote;
 
 	if (str[i] == '"' || str[i] == '\'')
 	{
@@ -24,9 +24,9 @@ int skip_quoted(const char *str, int i)
 		while (str[i] && str[i] != quote)
 			i++;
 		if (str[i] == quote)
-			i++; // pour sauter la fermeture
+			i++;
 	}
-	return i;
+	return (i);
 }
 
 int	syntax_redir(char *str, char c)

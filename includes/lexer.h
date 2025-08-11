@@ -3,16 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:26:31 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/19 16:15:47 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/09 11:58:28 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LEXER_H
 # define LEXER_H
 
+# include "libft.h"
+# include "syntax.h"
 # include <ctype.h>
 # include <readline/history.h>
 # include <readline/readline.h>

@@ -6,13 +6,12 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/16 19:06:27 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 13:41:33 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/09 11:39:18 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
 #include "syntax.h"
-
 
 int	check_syntax_errors(char *input)
 {

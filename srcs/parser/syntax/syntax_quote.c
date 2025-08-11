@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 11:58:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/18 13:41:18 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/09 11:40:08 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ int	check_unclosed_quotes(const char *line)
 			quote = *line++;
 			while (*line && *line != quote)
 				line++;
-			if (!*line) // fin de ligne atteinte sans quote fermante
+			if (!*line)
 				return (1);
-			line++; // saute la quote fermante
+			line++;
 		}
 		else
 			line++;

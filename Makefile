@@ -6,7 +6,7 @@
 #    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/07/22 23:46:57 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/08/11 12:56:51 by hsebiane         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,6 +31,7 @@ LIBFT := $(LIBFT_DIR)/libft.a
 # Fichiers sources
 SRC := \
     $(SRC_DIR)/main.c \
+    $(SRC_DIR)/minishell_utils.c \
     $(LEXER_DIR)/lexer.c \
     $(LEXER_DIR)/lexer_utils.c \
     $(LEXER_DIR)/tokenizer.c \

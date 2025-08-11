@@ -3,25 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:05 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/21 22:56:22 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/09 11:37:36 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EXEC_H
 # define EXEC_H
 
-#include "cmd.h"
-#include <fcntl.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include "libft.h"
-#include <sys/types.h>
-#include <sys/wait.h>
+# include "cmd.h"
+# include "libft.h"
+# include <fcntl.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <sys/types.h>
+# include <sys/wait.h>
+# include <unistd.h>
 
 void	setup_heredoc(t_command *cmd);
 void	close_unused_pipes(t_command **cmds, int i);

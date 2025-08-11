@@ -6,7 +6,7 @@
 /*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 23:41:39 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/07/23 15:05:13 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/09 11:43:09 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ char	*expand_exit_status(char *str, t_garbage *poubelle)
 		+ 1);
 	return (res);
 }
-#include "expansion.h"
 
 char	*expand_env_variables(char *str, t_garbage *poubelle)
 {
