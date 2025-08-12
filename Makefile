@@ -6,7 +6,7 @@
 #    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/08/12 17:21:09 by mleineku         ###   ########.fr        #
+#    Updated: 2025/08/12 19:31:27 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -53,7 +53,8 @@ SRC := \
     exec/builtins_parent.c \
     exec/export_utils.c \
     exec/export.c \
-    exec/unset.c
+    exec/unset.c \
+    exec/env.c
 
 # Fichiers objets
 OBJ := $(SRC:.c=.o)
