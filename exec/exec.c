@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:28:06 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/09 11:44:21 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/12 16:06:45 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,6 +125,7 @@ int	is_executable_file(const char *path)
 	return (S_ISREG(sb.st_mode) && (sb.st_mode & S_IXUSR));
 }
 
+
 void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
 {
 	char	*cmd_path;
@@ -144,6 +145,8 @@ void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
 	if (!cmds[i]->argv || !cmds[i]->argv[0])
 		exit(0);
 	cmd_path = get_path(cmds[i]->argv[0], env, p);
+	if (is_builtin(cmds[i]->argv[0]) != -1)
+		exec_builtin(cmds[i]);
 	if (!cmd_path)
 	{
 		fprintf(stderr, "minishell: %s: command not found\n", cmds[i]->argv[0]);

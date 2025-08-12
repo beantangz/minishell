@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/11 12:54:27 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/12 16:58:42 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell_utils.h"
 
-void	minishell_loop(char **env)
+void	minishell_loop(char ***env)
 {
 	char		*input;
 	char		**tokens;
@@ -30,8 +30,7 @@ void	minishell_loop(char **env)
 			continue ;
 		}
 		commands = parse_input(input, &count, &poubelle, &tokens);
-		if (!handle_builtin(commands))
-			exec_pipeline(commands, env, poubelle);
+		exec_pipeline(commands, env, poubelle);
 		free_tokens_array(tokens, count);
 		free(input);
 	}
@@ -42,6 +41,6 @@ int	main(int ac, char **av, char **env)
 	(void)ac;
 	(void)av;
 	print_banner();
-	minishell_loop(env);
+	minishell_loop(&env);
 	return (0);
 }

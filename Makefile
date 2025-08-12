@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+         #
+#    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/08/11 12:56:51 by hsebiane         ###   ########.fr        #
+#    Updated: 2025/08/12 16:21:39 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -51,7 +51,11 @@ SRC := \
     exec/exec.c \
     exec/exec_utils.c \
     exit_status/exit_status.c \
-    srcs/expansion/expand_exit_status.c
+    srcs/expansion/expand_exit_status.c \
+    exec/builtins_child.c \
+    exec/builtins_parent.c \
+    exec/export_utils.c \
+    exec/export.c
 
 # Fichiers objets
 OBJ := $(SRC:.c=.o)

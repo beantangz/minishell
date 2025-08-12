@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:38 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/23 15:49:59 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/12 16:59:28 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,8 +113,7 @@ void wait_all(t_command **cmds)
 	}
 }
 
-
-void	exec_pipeline(t_command **cmds, char **env, t_garbage *p)
+void	exec_pipeline(t_command **cmds, char ***env, t_garbage *p)
 {
 	int	i;
 
@@ -141,7 +140,12 @@ void	exec_pipeline(t_command **cmds, char **env, t_garbage *p)
 	i = 0;
 	while (cmds[i])
 	{
-		launch_command(cmds, env, i, p);
+		if (!cmds[i + 1] && cmds[i]->argv && is_builtin_parent(cmds[i]->argv[0]))
+		{
+			exec_parent(cmds[i], env, p);
+		}
+		else
+			launch_command(cmds, *env, i, p);
 		i++;
 	}
 	wait_all(cmds);

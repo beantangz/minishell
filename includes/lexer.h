@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:26:31 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/09 11:58:28 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/11 23:35:11 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,7 @@ int					check_syntax_errors(char *input);
 void				print_tokens(t_token *token_list);
 void				free_token_list(t_token *token_list);
 void				free_tokens_array(char **tokens, int count);
+void				merge_echo_args(t_token *t);
+
 
 #endif

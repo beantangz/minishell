@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:05 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/09 11:37:36 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/12 16:59:07 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,22 @@ void	close_fds(t_command *cmd);
 void	handle_redirections(t_command *cmd);
 void	exec_child(t_command **cmds, int i, char **env, t_garbage *p);
 void	launch_command(t_command **cmds, char **env, int i, t_garbage *p);
-void	exec_pipeline(t_command **cmds, char **env, t_garbage *p);
+void	exec_pipeline(t_command **cmds, char ***env, t_garbage *p);
 char	*get_env(char *name, char **env);
 char	*get_path(char *cmd, char **env, t_garbage *p);
+void	do_cd(t_command *cmds);
+int		is_builtin_parent(char *cmd);
+void	exec_parent(t_command *cmd, char ***env, t_garbage *p);
+int		is_builtin(char *str);
+void	do_echo(t_command *cmds);
+void	do_pwd(void);
+void	exec_builtin(t_command *cmds);
+int		is_valid_identifier(const char *str);
+void	print_export(char **env);
+int		var_exists(char **env, const char *var, size_t len);
+void	add_new_var(char ***envp, const char *var, t_garbage *p);
+void	set_env_var(char ***envp, const char *var, t_garbage *p);
+void	do_export(t_command *cmd, char ***envp, t_garbage *p);
+
+
 #endif
