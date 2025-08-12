@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 16:05:39 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 16:53:42 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/12 17:20:39 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,6 @@ void	exec_parent(t_command *cmd, char ***env, t_garbage *p)
 		do_cd(cmd);
 	if (ft_strcmp(cmd->argv[0], "export") == 0)
 		do_export(cmd, env, p);
+	if (ft_strcmp(cmd->argv[0], "unset") == 0)
+		do_unset(cmd, env, p);
 }

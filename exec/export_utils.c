@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 16:19:47 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 16:41:05 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/12 17:29:14 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	print_export(char **env)
 	i = 0;
 	while (env[i])
 	{
-		ft_putstr_fd("declare -x ", STDOUT_FILENO);
+		ft_putstr_fd("export ", STDOUT_FILENO);
 		ft_putstr_fd(env[i], STDOUT_FILENO);
 		ft_putchar_fd('\n', STDOUT_FILENO);
 		i++;
@@ -93,7 +93,6 @@ void	set_env_var(char ***envp, const char *var, t_garbage *p)
 	idx = var_exists(env, var, len);
 	if (idx != -1)
 	{
-		free(env[idx]);
 		env[idx] = ft_strdup(var, p);
 		return ;
 	}

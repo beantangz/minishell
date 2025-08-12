@@ -6,7 +6,7 @@
 #    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/08/12 16:21:39 by mleineku         ###   ########.fr        #
+#    Updated: 2025/08/12 17:21:09 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,9 +41,6 @@ SRC := \
     $(SYNTAX_DIR)/syntax_pipe.c \
     $(SYNTAX_DIR)/syntax_quote.c \
     $(BUILTINS_DIR)/history.c \
-    $(BUILTINS_DIR)/echo.c \
-    $(BUILTINS_DIR)/pwd.c \
-    $(BUILTINS_DIR)/cd.c \
     $(SIGNALS_DIR)/signals.c \
     $(BANNER_DIR)/banner.c \
     garbage/garbage.c \
@@ -55,7 +52,8 @@ SRC := \
     exec/builtins_child.c \
     exec/builtins_parent.c \
     exec/export_utils.c \
-    exec/export.c
+    exec/export.c \
+    exec/unset.c
 
 # Fichiers objets
 OBJ := $(SRC:.c=.o)

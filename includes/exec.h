@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:05 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 16:59:07 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/12 17:20:18 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ int		var_exists(char **env, const char *var, size_t len);
 void	add_new_var(char ***envp, const char *var, t_garbage *p);
 void	set_env_var(char ***envp, const char *var, t_garbage *p);
 void	do_export(t_command *cmd, char ***envp, t_garbage *p);
+void	do_unset(t_command *cmd, char ***envp, t_garbage *p);
 
 
 #endif
