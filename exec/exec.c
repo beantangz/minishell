@@ -6,19 +6,26 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:28:06 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 16:06:45 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/13 01:27:13 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "exec.h"
 #include "exit_status.h"
+#include "signals.h"
 #include <sys/stat.h>
+#include <signal.h>
 
 void	setup_heredoc(t_command *cmd)
 {
-	char		*line;
 	t_heredoc	*hd;
-
+	pid_t		pid;
+	int			status;
+	char *line;
+	
+	struct sigaction	old_int;
+	struct sigaction	old_quit;
+	
 	hd = cmd->heredocs;
 	while (hd)
 	{
@@ -27,19 +34,42 @@ void	setup_heredoc(t_command *cmd)
 			perror("pipe");
 			exit(1);
 		}
-		while (1)
+		save_interactive_handlers(&old_int, &old_quit);
+		pid = fork();
+		if (pid == -1)
 		{
-			line = readline("> ");
-			if (!line || ft_strcmp(line, hd->delimiter) == 0)
+			perror("fork");
+			restore_interactive_handlers(&old_int, &old_quit);
+			exit(1);
+		}
+		if (pid == 0)
+		{
+			setup_heredoc_child_signals();
+			close(hd->pipe_fd[0]);
+			while (1)
 			{
+				line = readline("> ");
+				if (!line || ft_strcmp(line, hd->delimiter) == 0)
+				{
+					free(line);
+					break ;
+				}
+				write(hd->pipe_fd[1], line, ft_strlen(line));
+				write(hd->pipe_fd[1], "\n", 1);
 				free(line);
-				break ;
 			}
-			write(hd->pipe_fd[1], line, ft_strlen(line));
-			write(hd->pipe_fd[1], "\n", 1);
-			free(line);
+			close(hd->pipe_fd[1]);
+			exit(0);
 		}
 		close(hd->pipe_fd[1]);
+		waitpid(pid, &status, 0);
+		restore_interactive_handlers(&old_int, &old_quit);
+		if (WIFSIGNALED(status) && WTERMSIG(status) == SIGINT)
+		{
+			g_exit_status = 130;
+			cmd->fd_in = -1;
+			return;
+		}
 		hd = hd->next;
 	}
 	if (cmd->use_heredoc)
@@ -50,6 +80,7 @@ void	setup_heredoc(t_command *cmd)
 		cmd->fd_in = hd->pipe_fd[0];
 	}
 }
+
 
 void	close_unused_pipes(t_command **cmds, int i)
 {
@@ -162,6 +193,7 @@ void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
 		fprintf(stderr, "minishell: %s: Permission denied\n", cmd_path);
 		exit(126);
 	}
+	setup_exec_signals();
 	execve(cmd_path, cmds[i]->argv, env);
 	perror("execve");
 	exit(127);

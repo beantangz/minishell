@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/12 16:58:42 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/12 23:44:19 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ int	main(int ac, char **av, char **env)
 	(void)ac;
 	(void)av;
 	print_banner();
+	setup_interactive_signals();
 	minishell_loop(&env);
 	return (0);
 }
