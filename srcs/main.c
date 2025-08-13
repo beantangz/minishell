@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:33:26 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/12 23:44:19 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/13 18:56:47 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,11 @@ void	minishell_loop(char ***env)
 	setup_interactive_signals();
 	while (1)
 	{
+		poubelle = NULL;
 		input = get_user_input(&poubelle);
 		if (is_line_empty(input) || check_all_syntax_errors(input))
 		{
+			cleanup(poubelle);
 			free(input);
 			continue ;
 		}
@@ -33,6 +35,7 @@ void	minishell_loop(char ***env)
 		exec_pipeline(commands, env, poubelle);
 		free_tokens_array(tokens, count);
 		free(input);
+		cleanup(poubelle);
 	}
 }
 
@@ -41,7 +44,6 @@ int	main(int ac, char **av, char **env)
 	(void)ac;
 	(void)av;
 	print_banner();
-	setup_interactive_signals();
 	minishell_loop(&env);
 	return (0);
 }

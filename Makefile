@@ -6,7 +6,7 @@
 #    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/08/13 00:18:16 by mleineku         ###   ########.fr        #
+#    Updated: 2025/08/13 17:56:27 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,7 +41,8 @@ SRC := \
     $(SYNTAX_DIR)/syntax_pipe.c \
     $(SYNTAX_DIR)/syntax_quote.c \
     $(BUILTINS_DIR)/history.c \
-    $(SIGNALS_DIR)/signals2.0.c \
+    $(SIGNALS_DIR)/signals_interactive.c \
+    $(SIGNALS_DIR)/signals_heredoc.c \
     $(BANNER_DIR)/banner.c \
     garbage/garbage.c \
     parsing_ml/create_cmd.c \

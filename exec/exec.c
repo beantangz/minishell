@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:28:06 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/13 01:27:13 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/13 18:36:36 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,12 @@
 #include <sys/stat.h>
 #include <signal.h>
 
+
 void	setup_heredoc(t_command *cmd)
 {
+	char		*line;
 	t_heredoc	*hd;
-	pid_t		pid;
-	int			status;
-	char *line;
-	
-	struct sigaction	old_int;
-	struct sigaction	old_quit;
-	
+
 	hd = cmd->heredocs;
 	while (hd)
 	{
@@ -34,42 +30,26 @@ void	setup_heredoc(t_command *cmd)
 			perror("pipe");
 			exit(1);
 		}
-		save_interactive_handlers(&old_int, &old_quit);
-		pid = fork();
-		if (pid == -1)
+		setup_heredoc_signals();
+		while (1)
 		{
-			perror("fork");
-			restore_interactive_handlers(&old_int, &old_quit);
-			exit(1);
-		}
-		if (pid == 0)
-		{
-			setup_heredoc_child_signals();
-			close(hd->pipe_fd[0]);
-			while (1)
+			line = readline("> ");
+			if (!line || heredoc_interrupted())
 			{
-				line = readline("> ");
-				if (!line || ft_strcmp(line, hd->delimiter) == 0)
-				{
-					free(line);
-					break ;
-				}
-				write(hd->pipe_fd[1], line, ft_strlen(line));
-				write(hd->pipe_fd[1], "\n", 1);
 				free(line);
+				break ;
 			}
-			close(hd->pipe_fd[1]);
-			exit(0);
+			if (ft_strcmp(line, hd->delimiter) == 0)
+			{
+				free(line);
+				break ;
+			}
+			write(hd->pipe_fd[1], line, ft_strlen(line));
+			write(hd->pipe_fd[1], "\n", 1);
+			free(line);
 		}
+		setup_interactive_signals();
 		close(hd->pipe_fd[1]);
-		waitpid(pid, &status, 0);
-		restore_interactive_handlers(&old_int, &old_quit);
-		if (WIFSIGNALED(status) && WTERMSIG(status) == SIGINT)
-		{
-			g_exit_status = 130;
-			cmd->fd_in = -1;
-			return;
-		}
 		hd = hd->next;
 	}
 	if (cmd->use_heredoc)
@@ -161,6 +141,8 @@ void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
 {
 	char	*cmd_path;
 
+	if (!cmds[i] || !cmds[i]->argv || !cmds[i]->argv[0])
+		exit(0);
 	handle_redirections(cmds[i]);
 	if (cmds[i]->fd_in != STDIN_FILENO)
 		dup2(cmds[i]->fd_in, STDIN_FILENO);
@@ -175,9 +157,9 @@ void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
 	close_unused_pipes(cmds, i);
 	if (!cmds[i]->argv || !cmds[i]->argv[0])
 		exit(0);
-	cmd_path = get_path(cmds[i]->argv[0], env, p);
 	if (is_builtin(cmds[i]->argv[0]) != -1)
 		exec_builtin(cmds[i]);
+	cmd_path = get_path(cmds[i]->argv[0], env, p);
 	if (!cmd_path)
 	{
 		fprintf(stderr, "minishell: %s: command not found\n", cmds[i]->argv[0]);
@@ -193,7 +175,6 @@ void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
 		fprintf(stderr, "minishell: %s: Permission denied\n", cmd_path);
 		exit(126);
 	}
-	setup_exec_signals();
 	execve(cmd_path, cmds[i]->argv, env);
 	perror("execve");
 	exit(127);
