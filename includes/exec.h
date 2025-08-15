@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:05 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/15 04:02:17 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 04:15:11 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,5 @@ void	do_export(t_command *cmd, char ***envp, t_garbage *p);
 void	do_unset(t_command *cmd, char ***envp, t_garbage *p);
 void	do_env(char **env);
 void	do_exit(void);
-
 
 #endif

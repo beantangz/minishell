@@ -3,13 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   exit_status.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 14:43:53 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/22 23:35:41 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/15 04:13:50 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "exit_status.h"
 
-int g_exit_status = 0;
+int	g_exit_status = 0;
