@@ -6,13 +6,12 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 16:05:41 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 16:07:01 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 03:36:24 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "exec.h"
 #include "exit_status.h"
-
 
 int	is_builtin(char *str)
 {

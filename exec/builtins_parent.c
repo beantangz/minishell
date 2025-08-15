@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 16:05:39 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 19:40:48 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 03:36:52 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	do_cd(t_command *cmds)
 	if (!cmds->argv[1])
 	{
 		printf("cd: missing argument\n");
-		return;
+		return ;
 	}
 	if (chdir(cmds->argv[1]) == -1)
 	{
@@ -26,8 +26,7 @@ void	do_cd(t_command *cmds)
 	}
 }
 
-
-int is_builtin_parent(char *cmd)
+int	is_builtin_parent(char *cmd)
 {
 	return (ft_strcmp(cmd, "cd") == 0
 		|| ft_strcmp(cmd, "export") == 0

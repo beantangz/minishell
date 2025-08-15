@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:29:48 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 19:39:11 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 03:37:27 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,9 @@
 
 void	print_env(char **env)
 {
-	int i = 0;
+	int	i;
 
+	i = 0;
 	while (env[i])
 	{
 		if (env[i][0] != '\0')

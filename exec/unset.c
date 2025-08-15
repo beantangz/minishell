@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 17:15:22 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 19:25:27 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 04:11:42 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,17 @@
 
 int	is_var_to_remove(char *env_var, char **vars_to_remove)
 {
-	int i = 0;
-	int len;
+	int	i;
+	int	len;
 
+	i = 0;
 	while (vars_to_remove[i])
 	{
 		len = 0;
 		while (vars_to_remove[i][len] && vars_to_remove[i][len] != '=')
 			len++;
-		if (ft_strncmp(env_var, vars_to_remove[i], len) == 0 &&
-			(env_var[len] == '=' || env_var[len] == '\0'))
+		if (ft_strncmp(env_var, vars_to_remove[i], len) == 0
+			&& (env_var[len] == '=' || env_var[len] == '\0'))
 			return (1);
 		i++;
 	}
@@ -33,9 +34,11 @@ int	is_var_to_remove(char *env_var, char **vars_to_remove)
 
 int	count_env_vars_after_unset(char **env, char **vars_to_remove)
 {
-	int count = 0;
-	int i = 0;
+	int	count;
+	int	i;
 
+	i = 0;
+	count = 0;
 	while (env[i])
 	{
 		if (!is_var_to_remove(env[i], vars_to_remove))
@@ -45,15 +48,15 @@ int	count_env_vars_after_unset(char **env, char **vars_to_remove)
 	return (count);
 }
 
-
 void	remove_vars_from_env(char ***envp, char **vars_to_remove, t_garbage *p)
 {
-	char	**env = *envp;
+	char	**env;
 	char	**new_env;
 	int		new_count;
 	int		i;
 	int		j;
 
+	env = *envp;
 	new_count = count_env_vars_after_unset(env, vars_to_remove);
 	new_env = gc_malloc(sizeof(char *) * (new_count + 1), &p);
 	i = 0;
@@ -73,7 +76,7 @@ void	remove_vars_from_env(char ***envp, char **vars_to_remove, t_garbage *p)
 
 void	do_unset(t_command *cmd, char ***envp, t_garbage *p)
 {
-	int i;
+	int	i;
 
 	if (!cmd->argv[1])
 		return ;
@@ -91,5 +94,3 @@ void	do_unset(t_command *cmd, char ***envp, t_garbage *p)
 	}
 	remove_vars_from_env(envp, &cmd->argv[1], p);
 }
-
-

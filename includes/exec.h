@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:05 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/12 19:39:06 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 04:02:17 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ void	setup_heredoc(t_command *cmd);
 void	close_unused_pipes(t_command **cmds, int i);
 void	close_fds(t_command *cmd);
 void	handle_redirections(t_command *cmd);
+int		is_directory(const char *path);
+int		is_executable_file(const char *path);
 void	exec_child(t_command **cmds, int i, char **env, t_garbage *p);
 void	launch_command(t_command **cmds, char **env, int i, t_garbage *p);
 void	exec_pipeline(t_command **cmds, char ***env, t_garbage *p);

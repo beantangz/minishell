@@ -6,7 +6,7 @@
 #    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/08/13 17:56:27 by mleineku         ###   ########.fr        #
+#    Updated: 2025/08/15 04:07:27 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,6 +48,9 @@ SRC := \
     parsing_ml/create_cmd.c \
     exec/exec.c \
     exec/exec_utils.c \
+    exec/exec_utils2.c \
+    exec/exec_heredocs.c \
+    exec/exec3.c \
     exit_status/exit_status.c \
     srcs/expansion/expand_exit_status.c \
     exec/builtins_child.c \

@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:28:06 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/13 18:36:36 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 04:08:39 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,138 +16,17 @@
 #include <sys/stat.h>
 #include <signal.h>
 
-
-void	setup_heredoc(t_command *cmd)
+void	setup_child_io(t_command **cmds, int i)
 {
-	char		*line;
-	t_heredoc	*hd;
-
-	hd = cmd->heredocs;
-	while (hd)
-	{
-		if (pipe(hd->pipe_fd) == -1)
-		{
-			perror("pipe");
-			exit(1);
-		}
-		setup_heredoc_signals();
-		while (1)
-		{
-			line = readline("> ");
-			if (!line || heredoc_interrupted())
-			{
-				free(line);
-				break ;
-			}
-			if (ft_strcmp(line, hd->delimiter) == 0)
-			{
-				free(line);
-				break ;
-			}
-			write(hd->pipe_fd[1], line, ft_strlen(line));
-			write(hd->pipe_fd[1], "\n", 1);
-			free(line);
-		}
-		setup_interactive_signals();
-		close(hd->pipe_fd[1]);
-		hd = hd->next;
-	}
-	if (cmd->use_heredoc)
-	{
-		hd = cmd->heredocs;
-		while (hd && hd->next)
-			hd = hd->next;
-		cmd->fd_in = hd->pipe_fd[0];
-	}
-}
-
-
-void	close_unused_pipes(t_command **cmds, int i)
-{
-	int	j;
-
-	j = 0;
-	while (cmds[j])
-	{
-		if (j != i - 1 && cmds[j]->pipe_fd[0] >= 0)
-			close(cmds[j]->pipe_fd[0]);
-		if (j != i && cmds[j]->pipe_fd[1] >= 0)
-			close(cmds[j]->pipe_fd[1]);
-		j++;
-	}
-}
-
-void	close_fds(t_command *cmd)
-{
-	if (cmd->fd_in != STDIN_FILENO)
-		close(cmd->fd_in);
-	if (cmd->fd_out != STDOUT_FILENO)
-		close(cmd->fd_out);
-	if (cmd->pipe_fd[0] >= 0)
-		close(cmd->pipe_fd[0]);
-	if (cmd->pipe_fd[1] >= 0)
-		close(cmd->pipe_fd[1]);
-}
-
-void	handle_redirections(t_command *cmd)
-{
-	int	fd;
-
-	if (!cmd->use_heredoc && cmd->infile)
-	{
-		fd = open(cmd->infile, O_RDONLY);
-		if (fd == -1)
-		{
-			perror(cmd->infile);
-			exit(1);
-		}
-		cmd->fd_in = fd;
-	}
-	if (cmd->outfile)
-	{
-		if (cmd->append_out)
-			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_APPEND, 0644);
-		else
-			fd = open(cmd->outfile, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-		if (fd == -1)
-		{
-			perror(cmd->outfile);
-			exit(1);
-		}
-		cmd->fd_out = fd;
-	}
-}
-
-int	is_directory(const char *path)
-{
-	struct stat	sb;
-
-	if (stat(path, &sb) == -1)
-		return (0);
-	return (S_ISDIR(sb.st_mode));
-}
-
-int	is_executable_file(const char *path)
-{
-	struct stat	sb;
-
-	if (stat(path, &sb) == -1)
-		return (0);
-	return (S_ISREG(sb.st_mode) && (sb.st_mode & S_IXUSR));
-}
-
-
-void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
-{
-	char	*cmd_path;
-
-	if (!cmds[i] || !cmds[i]->argv || !cmds[i]->argv[0])
-		exit(0);
 	handle_redirections(cmds[i]);
 	if (cmds[i]->fd_in != STDIN_FILENO)
 		dup2(cmds[i]->fd_in, STDIN_FILENO);
 	if (cmds[i]->fd_out != STDOUT_FILENO)
 		dup2(cmds[i]->fd_out, STDOUT_FILENO);
+}
+
+void	close_child_pipes(t_command **cmds, int i)
+{
 	if (cmds[i]->pipe_fd[0] >= 0)
 		close(cmds[i]->pipe_fd[0]);
 	if (cmds[i]->pipe_fd[1] >= 0)
@@ -155,27 +34,40 @@ void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
 	if (i > 0 && cmds[i - 1]->pipe_fd[0] >= 0)
 		close(cmds[i - 1]->pipe_fd[0]);
 	close_unused_pipes(cmds, i);
-	if (!cmds[i]->argv || !cmds[i]->argv[0])
-		exit(0);
-	if (is_builtin(cmds[i]->argv[0]) != -1)
-		exec_builtin(cmds[i]);
-	cmd_path = get_path(cmds[i]->argv[0], env, p);
+}
+
+void	exit_error(const char *msg, char *detail, int code)
+{
+	if (detail)
+		fprintf(stderr, "minishell: %s: %s\n", detail, msg);
+	else
+		fprintf(stderr, "minishell: %s\n", msg);
+	exit(code);
+}
+
+void	run_command(t_command *cmd, char **env, t_garbage *p)
+{
+	char	*cmd_path;
+
+	if (is_builtin(cmd->argv[0]) != -1)
+		exec_builtin(cmd);
+	cmd_path = get_path(cmd->argv[0], env, p);
 	if (!cmd_path)
-	{
-		fprintf(stderr, "minishell: %s: command not found\n", cmds[i]->argv[0]);
-		exit(127);
-	}
+		exit_error("command not found", cmd->argv[0], 127);
 	if (is_directory(cmd_path))
-	{
-		fprintf(stderr, "minishell: %s: Is a directory\n", cmd_path);
-		exit(126);
-	}
+		exit_error("Is a directory", cmd_path, 126);
 	if (!is_executable_file(cmd_path))
-	{
-		fprintf(stderr, "minishell: %s: Permission denied\n", cmd_path);
-		exit(126);
-	}
-	execve(cmd_path, cmds[i]->argv, env);
+		exit_error("Permission denied", cmd_path, 126);
+	execve(cmd_path, cmd->argv, env);
 	perror("execve");
 	exit(127);
+}
+
+void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
+{
+	if (!cmds[i] || !cmds[i]->argv || !cmds[i]->argv[0])
+		exit(0);
+	setup_child_io(cmds, i);
+	close_child_pipes(cmds, i);
+	run_command(cmds[i], env, p);
 }
