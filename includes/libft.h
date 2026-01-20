@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 15:37:02 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/09 11:37:46 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/16 18:20:06 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,8 @@ void	*ft_memmove(void *dest, const void *src, size_t n);
 void	*ft_memset(void *s, int c, size_t n);
 char	*ft_strchr(const char *s, int c);
 size_t	ft_strlen(const char *str);
-char	*ft_strdup(const char *s, t_garbage *poubelle);
-char	*ft_strjoin(char *s1, char *s2, t_garbage *poubelle);
+char	*ft_strdup(const char *s, t_garbage **poubelle);
+char	*ft_strjoin(char *s1, char *s2, t_garbage **poubelle);
 size_t	ft_strlcat(char *dst, const char *src, size_t siz);
 size_t	ft_strlcpy(char *dst, const char *src, size_t siz);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
@@ -55,7 +55,6 @@ char	*ft_strrchr(const char *s, int c);
 char	*ft_substr(char const *s, unsigned int start, size_t len, t_garbage *p);
 int		ft_tolower(int c);
 int		ft_toupper(int c);
-char	*ft_strtrim(char const *s1, char const *set, t_garbage *poubelle);
 char	**ft_split(char const *s, char c, t_garbage *poubelle);
 char	*ft_itoa(int n, t_garbage *poubelle);
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char));
@@ -72,11 +71,11 @@ void	printf_memmory(void *ptr, int *count);
 void	unsigned_print(unsigned int i, int *count);
 void	ft_putnbr(int n, int *count);
 void	ft_putstr(char *c, int *count);
-char	*get_next_line(int fd, t_garbage *poubelle);
-char	*clean(char **stash, t_garbage *poubelle);
-void	ft_switchup(char **stash, char **buffer, t_garbage *poubelle);
+char	*get_next_line(int fd, t_garbage **poubelle);
+char	*clean(char **stash, t_garbage **poubelle);
+void	ft_switchup(char **stash, char **buffer, t_garbage **poubelle);
 int		linefinished(char *str);
 int		tchek(int fd, char **stash);
-char	*readfile(int fd, char **stash, t_garbage *poubelle);
+char	*readfile(int fd, char **stash, t_garbage **poubelle);
 
 #endif

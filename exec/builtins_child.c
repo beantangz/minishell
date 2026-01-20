@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 16:05:41 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/15 03:36:24 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/16 20:44:44 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,20 +20,6 @@ int	is_builtin(char *str)
 	if (ft_strcmp(str, "pwd") == 0)
 		return (1);
 	return (-1);
-}
-
-void	do_echo(t_command *cmds)
-{
-	int		i;
-	int		is_n;
-
-	is_n = ft_strcmp(cmds->argv[1], "-n");
-	i = 0;
-	if (is_n == 0)
-		i++;
-	ft_putstr_fd(cmds->argv[i + 1], STDOUT_FILENO);
-	if (is_n != 0)
-		ft_putchar_fd('\n', STDOUT_FILENO);
 }
 
 void	do_pwd(void)

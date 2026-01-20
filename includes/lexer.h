@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:26:31 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/15 04:16:12 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 15:08:05 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,5 +50,9 @@ void				print_tokens(t_token *token_list);
 void				free_token_list(t_token *token_list);
 void				free_tokens_array(char **tokens, int count);
 void				merge_echo_args(t_token *t);
+void				free_words(char **words, int count);
+int					is_space(char c);
+char				*extract_quoted(const char **line);
+char				*extract_word(const char **line);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:28:06 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/15 04:08:39 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/16 22:46:10 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,10 @@
 #include "signals.h"
 #include <sys/stat.h>
 #include <signal.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
 
 void	setup_child_io(t_command **cmds, int i)
 {
@@ -36,19 +40,31 @@ void	close_child_pipes(t_command **cmds, int i)
 	close_unused_pipes(cmds, i);
 }
 
-void	exit_error(const char *msg, char *detail, int code)
+void	exit_error(const char *msg, const char *detail, int code)
 {
 	if (detail)
-		fprintf(stderr, "minishell: %s: %s\n", detail, msg);
+	{
+		write(STDERR_FILENO, "minishell: ", 11);
+		write(STDERR_FILENO, detail, strlen(detail));
+		write(STDERR_FILENO, ": ", 2);
+		write(STDERR_FILENO, msg, strlen(msg));
+		write(STDERR_FILENO, "\n", 1);
+	}
 	else
-		fprintf(stderr, "minishell: %s\n", msg);
+	{
+		write(STDERR_FILENO, "minishell: ", 11);
+		write(STDERR_FILENO, msg, strlen(msg));
+		write(STDERR_FILENO, "\n", 1);
+	}
 	exit(code);
 }
 
-void	run_command(t_command *cmd, char **env, t_garbage *p)
+void	run_command(t_command *cmd, char **env, t_garbage **p)
 {
 	char	*cmd_path;
 
+	if (!cmd->argv[0] || cmd->argv[0][0] == '\0')
+		exit_error("command not found", cmd->argv[0], 127);
 	if (is_builtin(cmd->argv[0]) != -1)
 		exec_builtin(cmd);
 	cmd_path = get_path(cmd->argv[0], env, p);
@@ -59,11 +75,13 @@ void	run_command(t_command *cmd, char **env, t_garbage *p)
 	if (!is_executable_file(cmd_path))
 		exit_error("Permission denied", cmd_path, 126);
 	execve(cmd_path, cmd->argv, env);
-	perror("execve");
+	write(STDERR_FILENO, "minishell: execve failed: ", 26);
+	write(STDERR_FILENO, strerror(errno), strlen(strerror(errno)));
+	write(STDERR_FILENO, "\n", 1);
 	exit(127);
 }
 
-void	exec_child(t_command **cmds, int i, char **env, t_garbage *p)
+void	exec_child(t_command **cmds, int i, char **env, t_garbage **p)
 {
 	if (!cmds[i] || !cmds[i]->argv || !cmds[i]->argv[0])
 		exit(0);

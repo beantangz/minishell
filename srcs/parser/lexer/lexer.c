@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 19:58:16 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/11 23:34:43 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 15:04:12 by hsebiane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
+#include "libft.h"
 #include "syntax.h"
 
 t_token_type	get_token_type(const char *str)
@@ -72,37 +73,4 @@ t_token	*create_token_list(char **tokens, int count)
 		i++;
 	}
 	return (head);
-}
-
-void merge_echo_args(t_token *t)
-{
-	t_token *a, *s, *tmp;
-	char *j;
-	size_t len;
-
-	while (t)
-	{
-		if (t->type == WORD && !ft_strcmp(t->value, "echo"))
-		{
-			a = t->next;
-			if (a && a->type == WORD && !ft_strcmp(a->value, "-n"))
-				a = a->next;
-			len = 0;
-			for (s = a; s && s->type == WORD; s = s->next)
-				len += ft_strlen(s->value) + 1;
-			if (!a || !len) { t = t->next; continue; }
-			j = malloc(len); if (!j) return;
-			j[0] = '\0';
-			for (s = a; s && s->type == WORD; s = s->next)
-			{
-				ft_strlcat(j, s->value, len);
-				if (s->next && s->next->type == WORD)
-					ft_strlcat(j, " ", len);
-			}
-			tmp = a->next;
-			while (tmp != s) { t_token *f = tmp; tmp = tmp->next; free(f->value); free(f); }
-			free(a->value); a->value = j; a->next = s;
-		}
-		t = t->next;
-	}
 }

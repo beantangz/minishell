@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 15:29:38 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/15 03:51:06 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/16 19:53:02 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,30 +68,30 @@ void	create_pipes(t_command **cmds)
 	}
 }
 
-void	run_commands(t_command **cmds, char ***env, t_garbage *p)
+void	run_commands(t_command **c, char ***env, t_garbage **p, t_garbage **g)
 {
 	int	i;
 
 	i = 0;
-	while (cmds[i])
+	while (c[i])
 	{
-		if (!cmds[i]->argv || !cmds[i]->argv[0])
+		if (!c[i]->argv || !c[i]->argv[0])
 		{
 			i++;
 			continue ;
 		}
-		if (!cmds[i + 1] && is_builtin_parent(cmds[i]->argv[0]))
-			exec_parent(cmds[i], env, p);
+		if (!c[i + 1] && is_builtin_parent(c[i]->argv[0]))
+			exec_parent(c[i], env, g);
 		else
-			launch_command(cmds, *env, i, p);
+			launch_command(c, *env, i, p);
 		i++;
 	}
 }
 
-void	exec_pipeline(t_command **cmds, char ***env, t_garbage *p)
+void	exec_pipeline(t_command **c, char ***e, t_garbage **p, t_garbage **g)
 {
-	prepare_heredocs(cmds);
-	create_pipes(cmds);
-	run_commands(cmds, env, p);
-	wait_all(cmds);
+	prepare_heredocs(c);
+	create_pipes(c);
+	run_commands(c, e, p, g);
+	wait_all(c);
 }

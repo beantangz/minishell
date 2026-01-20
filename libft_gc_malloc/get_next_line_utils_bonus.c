@@ -6,13 +6,13 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 15:59:30 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/19 15:50:03 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/16 18:19:57 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*clean(char **stash, t_garbage *poubelle)
+char	*clean(char **stash, t_garbage **poubelle)
 {
 	char	*line;
 	size_t	i;
@@ -25,7 +25,7 @@ char	*clean(char **stash, t_garbage *poubelle)
 		i++;
 	if ((*stash)[i] == '\n')
 		i++;
-	line = gc_malloc(i + 1, &poubelle);
+	line = gc_malloc(i + 1, poubelle);
 	if (!line)
 		return (NULL);
 	while (j < i)
@@ -40,7 +40,7 @@ char	*clean(char **stash, t_garbage *poubelle)
 	return (line);
 }
 
-void	ft_switchup(char **stash, char **buffer, t_garbage *poubelle)
+void	ft_switchup(char **stash, char **buffer, t_garbage **poubelle)
 {
 	char	*tmp;
 

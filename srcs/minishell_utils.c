@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 12:50:28 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/11 23:40:00 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/16 19:41:42 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,10 @@ int	is_line_empty(char *str)
 	return (1);
 }
 
-char	*get_user_input(t_garbage **poubelle)
+char	*get_user_input(void)
 {
 	char	*input;
 
-	*poubelle = malloc(sizeof(t_garbage));
 	input = readline("Minishell > ");
 	if (!input)
 	{
@@ -45,13 +44,13 @@ char	*get_user_input(t_garbage **poubelle)
 t_command	**parse_input(char *input, int *count, t_garbage **poubelle,
 		char ***tokens)
 {
-	t_token *token_list;
-	t_command **commands;
+	t_token		*token_list;
+	t_command	**commands;
 
 	*tokens = split_words(input, count);
 	token_list = create_token_list(*tokens, *count);
 	merge_echo_args(token_list);
-	commands = token_to_command(token_list, *poubelle);
+	commands = token_to_command(token_list, poubelle);
 	expand_all_variables(commands, poubelle);
 	free_token_list(token_list);
 	return (commands);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cmd.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:10:18 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/09 11:37:34 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/16 19:52:36 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,14 +39,17 @@ typedef struct s_command
 }						t_command;
 
 char					**token_list_to_argv(t_token *start, t_token *end,
-							t_garbage *poubelle);
+							t_garbage **poubelle);
 t_command				*init_cmd_seg(t_token *s, t_token *f, int is_pipe,
-							t_garbage *p);
+							t_garbage **p);
 int						count_commands(t_token *tokens);
 void					setup_pipe_fds(t_command **cmds, int i);
+t_heredoc				*heredoc_add(t_heredoc **list, char *delimiter,
+							t_garbage **p);
 void					heredoc_info(t_token *s, t_token *e, t_command *cmd,
 							t_garbage *p);
-t_command				**token_to_command(t_token *token, t_garbage *poubelle);
+t_command				**token_to_command(t_token *t, t_garbage **poubelle);
 void					print_cmd(t_command *cmd);
-
+void					parse_infiles(t_token *s, t_token *e,
+							t_command *cmd, t_garbage **p);
 #endif

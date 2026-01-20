@@ -6,7 +6,7 @@
 #    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/28 16:48:30 by mleineku          #+#    #+#              #
-#    Updated: 2025/08/12 19:40:17 by mleineku         ###   ########.fr        #
+#    Updated: 2025/08/15 18:11:47 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -34,11 +34,9 @@ SRCS =ft_atoi.c \
 		ft_strlen.c \
 		ft_strnstr.c \
 		ft_strrchr.c \
-		ft_strtrim.c \
 		ft_substr.c \
 		ft_tolower.c \
 		ft_toupper.c \
-		ft_strtrim.c \
 		ft_split.c \
 		ft_itoa.c \
 		ft_strmapi.c \

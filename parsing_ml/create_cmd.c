@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   create_cmd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 12:13:27 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/09 11:38:18 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/16 19:40:34 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,183 +15,45 @@
 #include "libft.h"
 #include "unistd.h"
 
-char	**token_list_to_argv(t_token *start, t_token *end, t_garbage *poubelle)
+t_command	**allocate_commands(t_token *token, t_garbage **p)
 {
-	int		count;
-	t_token	*tmp;
-	t_token	*prev;
-	char	**argv;
+	int	cmd_count;
+
+	cmd_count = count_commands(token) + 1;
+	return (gc_malloc(sizeof(t_command *) * (cmd_count + 1), p));
+}
+
+int	fill_commands_from_tokens(t_token *tok, t_command **cmds, t_garbage **p)
+{
+	t_token	*start;
 	int		i;
 
-	count = 0;
 	i = 0;
-	tmp = start;
-	prev = NULL;
-	while (tmp && tmp != end)
+	start = tok;
+	while (tok)
 	{
-		if (tmp->type == WORD && (!prev || !(prev->type == REDIR_IN
-					|| prev->type == REDIR_OUT || prev->type == REDIR_APPEND
-					|| prev->type == HEREDOC)))
-			count++;
-		prev = tmp;
-		tmp = tmp->next;
-	}
-	argv = gc_malloc(sizeof(char *) * (count + 1), &poubelle);
-	if (!argv)
-		return (NULL);
-	tmp = start;
-	prev = NULL;
-	while (tmp && tmp != end)
-	{
-		if (tmp->type == WORD && (!prev || !(prev->type == REDIR_IN
-					|| prev->type == REDIR_OUT || prev->type == REDIR_APPEND
-					|| prev->type == HEREDOC)))
-			argv[i++] = ft_strdup(tmp->value, poubelle);
-		prev = tmp;
-		tmp = tmp->next;
-	}
-	argv[i] = NULL;
-	return (argv);
-}
-
-t_command	*init_cmd_seg(t_token *s, t_token *f, int is_pipe, t_garbage *p)
-{
-	t_command	*cmd;
-
-	cmd = gc_malloc(sizeof(t_command), &p);
-	cmd->argv = token_list_to_argv(s, f, p);
-	cmd->has_pipe = is_pipe;
-	cmd->fd_in = STDIN_FILENO;
-	cmd->fd_out = STDOUT_FILENO;
-	cmd->heredocs = NULL;
-	cmd->infile = NULL;
-	cmd->outfile = NULL;
-	cmd->append_out = 0;
-	cmd->use_heredoc = 0;
-	cmd->pid = -1;
-	cmd->pipe_fd[0] = -1;
-	cmd->pipe_fd[1] = -1;
-	return (cmd);
-}
-
-int	count_commands(t_token *token)
-{
-	int	count;
-
-	count = 1;
-	while (token)
-	{
-		if (token->type == TK_PIPE)
-			count++;
-		token = token->next;
-	}
-	return (count);
-}
-
-// Ajoute un heredoc à la liste
-t_heredoc	*heredoc_add(t_heredoc **list, char *delimiter, t_garbage *p)
-{
-	t_heredoc	*new;
-	t_heredoc	*tmp;
-
-	new = gc_malloc(sizeof(t_heredoc), &p);
-	new->delimiter = ft_strdup(delimiter, p);
-	new->next = NULL;
-	if (!*list)
-		*list = new;
-	else
-	{
-		tmp = *list;
-		while (tmp->next)
-			tmp = tmp->next;
-		tmp->next = new;
-	}
-	return (new);
-}
-
-void	parse_infiles(t_token *s, t_token *e, t_command *cmd, t_garbage *p)
-{
-	t_token		*tmp;
-	t_heredoc	*last_heredoc;
-
-	last_heredoc = NULL;
-	tmp = s;
-	while (tmp && tmp != e)
-	{
-		if ((tmp->type == REDIR_IN || tmp->type == REDIR_OUT
-				|| tmp->type == REDIR_APPEND || tmp->type == HEREDOC)
-			&& tmp->next && tmp->next->type == WORD)
+		if (tok->type == TK_PIPE)
 		{
-			if (tmp->type == HEREDOC)
-			{
-				last_heredoc = heredoc_add(&cmd->heredocs, tmp->next->value, p);
-				cmd->infile = ft_strdup(tmp->next->value, p);
-				cmd->use_heredoc = 1;
-			}
-			else if (tmp->type == REDIR_IN)
-			{
-				cmd->infile = ft_strdup(tmp->next->value, p);
-				cmd->use_heredoc = 0; // priorité au fichier (car dernier vu)
-			}
-			else
-			{
-				cmd->outfile = ft_strdup(tmp->next->value, p);
-				cmd->append_out = (tmp->type == REDIR_APPEND);
-			}
-			tmp = tmp->next;
-		}
-		tmp = tmp->next;
-	}
-}
-
-t_command	**token_to_command(t_token *token, t_garbage *poubelle)
-{
-	int			cmd_count;
-	t_command	**commands;
-	t_token		*start;
-	t_token		*current;
-	int			i;
-
-	i = 0;
-	cmd_count = count_commands(token) + 1;
-	commands = gc_malloc(sizeof(t_command *) * cmd_count, &poubelle);
-	if (!commands)
-		return (NULL);
-	start = token;
-	current = token;
-	while (current)
-	{
-		if (current->type == TK_PIPE)
-		{
-			commands[i] = init_cmd_seg(start, current, 1, poubelle);
-			parse_infiles(start, current, commands[i], poubelle);
-			start = current->next;
+			cmds[i] = init_cmd_seg(start, tok, 1, p);
+			parse_infiles(start, tok, cmds[i], p);
+			start = tok->next;
 			i++;
 		}
-		current = current->next;
+		tok = tok->next;
 	}
-	commands[i] = init_cmd_seg(start, NULL, 0, poubelle);
-	parse_infiles(start, NULL, commands[i], poubelle);
-	commands[i + 1] = NULL;
-	return (commands);
+	cmds[i] = init_cmd_seg(start, NULL, 0, p);
+	parse_infiles(start, NULL, cmds[i], p);
+	cmds[i + 1] = NULL;
+	return (0);
 }
 
-void	print_cmd(t_command *cmd)
+t_command	**token_to_command(t_token *token, t_garbage **p)
 {
-	int	i;
+	t_command	**commands;
 
-	i = 0;
-	while (cmd->argv[i])
-	{
-		printf("argv[%d] = %s\n", i, cmd->argv[i]);
-		i++;
-	}
-	printf("fd_in = %d\n", cmd->fd_in);
-	printf("fd_out = %d\n", cmd->fd_out);
-	printf("has_pipe = %d\n", cmd->has_pipe);
-	printf("infile : %s\n", cmd->infile);
-	printf("outfile : %s\n", cmd->outfile);
-	printf("has use_heredoc : %d\n", cmd->use_heredoc);
-	printf("append ? : %d\n", cmd->append_out);
-	printf("\n");
+	commands = allocate_commands(token, p);
+	if (!commands)
+		return (NULL);
+	fill_commands_from_tokens(token, commands, p);
+	return (commands);
 }

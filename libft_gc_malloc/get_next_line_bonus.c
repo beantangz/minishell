@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 15:58:54 by mleineku          #+#    #+#             */
-/*   Updated: 2025/07/19 15:53:27 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/16 18:20:51 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,14 @@ int	linefinished(char *str)
 	return (0);
 }
 
-char	*readfile(int fd, char **stash, t_garbage *poubelle)
+char	*readfile(int fd, char **stash, t_garbage **poubelle)
 {
 	char	*buffer;
 	size_t	bytesread;
 
 	while (linefinished(*stash) != 1)
 	{
-		buffer = gc_malloc(BUFFER_SIZE + 1, &poubelle);
+		buffer = gc_malloc(BUFFER_SIZE + 1, poubelle);
 		if (!buffer)
 			return (NULL);
 		bytesread = read(fd, buffer, BUFFER_SIZE);
@@ -61,7 +61,7 @@ void	clean_fd(char **stash)
 	}
 }
 
-char	*get_next_line(int fd, t_garbage *p)
+char	*get_next_line(int fd, t_garbage **p)
 {
 	static char	*stash[OPEN_MAX];
 	char		*line;

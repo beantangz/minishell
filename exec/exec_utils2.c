@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 03:47:59 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/15 03:48:34 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/16 18:21:27 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ char	*get_env(char *name, char **env)
 	return (NULL);
 }
 
-static char	*search_in_paths(char **paths, char *cmd, t_garbage *p)
+static char	*search_in_paths(char **paths, char *cmd, t_garbage **p)
 {
 	char	*this_path;
 	char	*exxec;
@@ -47,7 +47,7 @@ static char	*search_in_paths(char **paths, char *cmd, t_garbage *p)
 	return (NULL);
 }
 
-char	*get_path(char *cmd, char **env, t_garbage *p)
+char	*get_path(char *cmd, char **env, t_garbage **p)
 {
 	char	**path;
 	char	*env_path;
@@ -63,14 +63,14 @@ char	*get_path(char *cmd, char **env, t_garbage *p)
 	env_path = get_env("PATH", env);
 	if (!env_path)
 		return (NULL);
-	path = ft_split(env_path, ':', p);
+	path = ft_split(env_path, ':', *p);
 	if (!path)
 		return (NULL);
 	result = search_in_paths(path, cmd, p);
 	return (result);
 }
 
-void	launch_command(t_command **cmds, char **env, int i, t_garbage *p)
+void	launch_command(t_command **cmds, char **env, int i, t_garbage **p)
 {
 	cmds[i]->pid = fork();
 	if (cmds[i]->pid == 0)

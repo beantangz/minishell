@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 17:15:22 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/15 04:11:42 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 18:20:12 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	count_env_vars_after_unset(char **env, char **vars_to_remove)
 	return (count);
 }
 
-void	remove_vars_from_env(char ***envp, char **vars_to_remove, t_garbage *p)
+void	remove_vars_from_env(char ***envp, char **vars_to_remove, t_garbage **p)
 {
 	char	**env;
 	char	**new_env;
@@ -58,7 +58,7 @@ void	remove_vars_from_env(char ***envp, char **vars_to_remove, t_garbage *p)
 
 	env = *envp;
 	new_count = count_env_vars_after_unset(env, vars_to_remove);
-	new_env = gc_malloc(sizeof(char *) * (new_count + 1), &p);
+	new_env = gc_malloc(sizeof(char *) * (new_count + 1), p);
 	i = 0;
 	j = 0;
 	while (env[i])
@@ -74,7 +74,7 @@ void	remove_vars_from_env(char ***envp, char **vars_to_remove, t_garbage *p)
 	*envp = new_env;
 }
 
-void	do_unset(t_command *cmd, char ***envp, t_garbage *p)
+void	do_unset(t_command *cmd, char ***envp, t_garbage **p)
 {
 	int	i;
 

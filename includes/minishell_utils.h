@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   minishell_utils.h                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 12:50:40 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/11 12:58:56 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/15 17:38:24 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_UTILS_H
 # define MINISHELL_UTILS_H
 
-# include "banner.h"
 # include "banner.h"
 # include "builtins.h"
 # include "cmd.h"
@@ -27,7 +26,7 @@
 # include <unistd.h>
 
 int			is_line_empty(char *str);
-char		*get_user_input(t_garbage **poubelle);
+char		*get_user_input(void);
 t_command	**parse_input(char *input, int *count, t_garbage **poubelle,
 				char ***tokens);
 

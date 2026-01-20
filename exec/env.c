@@ -6,7 +6,7 @@
 /*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 19:29:48 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/15 03:37:27 by mleineku         ###   ########.fr       */
+/*   Updated: 2025/08/15 20:15:38 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ void	do_env(char **env)
 	g_exit_status = 0;
 }
 
-void	do_exit(void)
+void	do_exit(t_garbage **poubelle)
 {
 	ft_putstr_fd("exit\n", STDOUT_FILENO);
-	exit(g_exit_status);
+	cleanup_and_exit(poubelle, g_exit_status);
 }

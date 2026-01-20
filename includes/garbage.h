@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   garbage.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 18:43:44 by mleineku          #+#    #+#             */
-/*   Updated: 2025/08/09 11:37:43 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/15 20:26:16 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,6 @@ typedef struct s_garbage
 
 void					*gc_malloc(size_t size, t_garbage **caca);
 void					cleanup(t_garbage *poubelle);
+void					cleanup_and_exit(t_garbage **poubelle, int status);
 
 #endif

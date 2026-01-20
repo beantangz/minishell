@@ -3,16 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   expand_exit_status.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hsebiane <hsebiane@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 23:41:39 by hsebiane          #+#    #+#             */
-/*   Updated: 2025/08/09 11:43:09 by hsebiane         ###   ########.fr       */
+/*   Updated: 2025/08/16 19:33:47 by mleineku         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "exit_status.h"
 #include "expansion.h"
-
-extern int	g_exit_status;
 
 char	*expand_exit_status(char *str, t_garbage *poubelle)
 {
@@ -41,46 +40,53 @@ char	*expand_exit_status(char *str, t_garbage *poubelle)
 	return (res);
 }
 
-char	*expand_env_variables(char *str, t_garbage *poubelle)
+static int	copy_env_value(char *res, int j, char *var_name)
 {
-	char	*res;
-	char	var_name[256];
 	char	*value;
+	int		len;
+
+	value = getenv(var_name);
+	if (!value)
+		return (j);
+	len = ft_strlen(value);
+	ft_strlcpy(&res[j], value, len + 1);
+	return (j + len);
+}
+
+static int	parse_var_name(const char *str, int *i, char *var_name)
+{
+	int	k;
+
+	k = 0;
+	while (str[*i] && (ft_isalnum(str[*i]) || str[*i] == '_') && k < 255)
+		var_name[k++] = str[(*i)++];
+	var_name[k] = '\0';
+	return (k);
+}
+
+char	*expand_env_variables(char *str, t_garbage **poubelle)
+{
+	char	res[10000];
+	char	var_name[256];
 	int		i;
 	int		j;
-	int		k;
-	int		len;
 
 	i = 0;
 	j = 0;
-	res = gc_malloc(10000, &poubelle);
-	if (!res)
-		return (NULL);
 	while (str[i])
 	{
-		if (str[i] == '$' && str[i + 1] && (ft_isalpha(str[i + 1]) || str[i
-				+ 1] == '_'))
+		if (str[i] == '$' && str[i + 1]
+			&& (ft_isalpha(str[i + 1]) || str[i + 1] == '_'))
 		{
 			i++;
-			k = 0;
-			while (str[i] && (ft_isalnum(str[i]) || str[i] == '_') && k < 255)
-				var_name[k++] = str[i++];
-			var_name[k] = '\0';
-			value = getenv(var_name);
-			if (value)
-			{
-				len = ft_strlen(value);
-				ft_strlcpy(&res[j], value, len + 1);
-				j += len;
-			}
+			parse_var_name(str, &i, var_name);
+			j = copy_env_value(res, j, var_name);
 		}
 		else
-		{
 			res[j++] = str[i++];
-		}
 	}
 	res[j] = '\0';
-	return (res);
+	return (ft_strdup(res, poubelle));
 }
 
 void	expand_all_variables(t_command **commands, t_garbage **poubelle)
@@ -96,12 +102,9 @@ void	expand_all_variables(t_command **commands, t_garbage **poubelle)
 		while (commands[i]->argv && commands[i]->argv[j])
 		{
 			tmp = expand_exit_status(commands[i]->argv[j], *poubelle);
-			tmp = expand_env_variables(tmp, *poubelle);
+			tmp = expand_env_variables(tmp, poubelle);
 			if (tmp != commands[i]->argv[j])
-			{
-				free(commands[i]->argv[j]);
 				commands[i]->argv[j] = tmp;
-			}
 			j++;
 		}
 		i++;

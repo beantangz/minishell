@@ -6,7 +6,7 @@
 #    By: mleineku <mleineku@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 14:20:12 by hsebiane          #+#    #+#              #
-#    Updated: 2025/08/15 04:07:27 by mleineku         ###   ########.fr        #
+#    Updated: 2025/08/16 20:46:29 by mleineku         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,9 @@ SRC := \
     $(SRC_DIR)/main.c \
     $(SRC_DIR)/minishell_utils.c \
     $(LEXER_DIR)/lexer.c \
+    $(LEXER_DIR)/lexer2.c \
     $(LEXER_DIR)/lexer_utils.c \
+    $(LEXER_DIR)/lexer_utils2.c \
     $(LEXER_DIR)/tokenizer.c \
     $(SYNTAX_DIR)/syntax_error.c \
     $(SYNTAX_DIR)/syntax_utils.c \
@@ -46,11 +48,15 @@ SRC := \
     $(BANNER_DIR)/banner.c \
     garbage/garbage.c \
     parsing_ml/create_cmd.c \
+    parsing_ml/create_argv.c \
+    parsing_ml/create_utils.c \
+    parsing_ml/parse_infile.c \
     exec/exec.c \
     exec/exec_utils.c \
     exec/exec_utils2.c \
     exec/exec_heredocs.c \
     exec/exec3.c \
+    exec/echo.c \
     exit_status/exit_status.c \
     srcs/expansion/expand_exit_status.c \
     exec/builtins_child.c \
