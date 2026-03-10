@@ -1,6 +1,6 @@
-# 🐚 Minishell – 42
+# 🐚 My own shell
 
-**Minishell** is a project from the 42 school whose goal is to recreate a **minimal Unix shell** in C, inspired by **bash**.  
+This project's goal is to recreate a **minimal Unix shell** in C, inspired by **bash**.  
 This project provides a deep understanding of how a shell works internally: processes, signals, pipes, redirections, and environment variables.
 
 ---
